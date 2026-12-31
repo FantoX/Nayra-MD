@@ -357,7 +357,7 @@ export class PluginManager {
           if (
             !/\.m?js$/i.test(file.filename ?? "") ||
             (!/\bnayra\b/i.test(gist.description ?? "") &&
-              !/\.nayra\.m?js$/i.test(file.filename)) ||
+              !/\.𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟\.m?js$/i.test(file.filename)) ||
             file.size > MAX_PLUGIN_BYTES ||
             typeof file.raw_url !== "string" ||
             file.raw_url.length > 2048

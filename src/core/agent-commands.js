@@ -1,7 +1,7 @@
 import { modsOnly } from "../plugins/manifest.js";
 import { commandAvailable } from "../plugins/requirements.js";
 
-// What Nayra's chatbot may do with the bot's own commands.
+// What 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s chatbot may do with the bot's own commands.
 //
 // The chatbot can look commands up (find_commands) and run them for the user
 // (run_command). A run goes through the normal dispatcher as if the user had
@@ -97,7 +97,7 @@ export function agentSafe(command, args = "") {
 const STOP = new Set(
   words(`
     a an the to of for in on at and or is are be me my i you it this that
-    with how what can do does please nayra bot command commands use make get
+    with how what can do does please 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ bot command commands use make get
   `),
 );
 
@@ -224,9 +224,9 @@ const CONNECTOR = /^(?:(?:of|for|about|on)\s+)?/i;
 const SENTENCE =
   /^(?:is|are|was|were|am|be|been|so|too|very|really|sucks|isn'?t|aren'?t|wasn'?t|not|and|or|but|vs|i|you|we|they|he|she|it'?s|can|could|should|would|will|do|does|did|has|have|had|hai|ki|ka|er)\b/i;
 const LEADING =
-  /^(?:hey|hi|hello|yo|oi|ok|okay|nayra|bot|please|pls|plz|kindly|just|now|so|bro|can\s+(?:you|u)|could\s+(?:you|u)|would\s+(?:you|u)|will\s+(?:you|u)|i\s+want\s+to|i\s+wanna|i\s+want|let'?s|lets|show\s+me|show|tell\s+me|give\s+me|get\s+me|what'?s|whats|what\s+is|how'?s|hows|how\s+is|the|a|an|my)\b[\s,!.:;-]*/i;
+  /^(?:hey|hi|hello|yo|oi|ok|okay|𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟|bot|please|pls|plz|kindly|just|now|so|bro|can\s+(?:you|u)|could\s+(?:you|u)|would\s+(?:you|u)|will\s+(?:you|u)|i\s+want\s+to|i\s+wanna|i\s+want|let'?s|lets|show\s+me|show|tell\s+me|give\s+me|get\s+me|what'?s|whats|what\s+is|how'?s|hows|how\s+is|the|a|an|my)\b[\s,!.:;-]*/i;
 const TRAILING =
-  /[\s,]*(?:please|pls|plz|for\s+me|nayra|bot|thanks|thank\s+you|now)?[\s?!.,]*$/i;
+  /[\s,]*(?:please|pls|plz|for\s+me|𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟|bot|thanks|thank\s+you|now)?[\s?!.,]*$/i;
 // "kolkata weather", "heat waves lyrics", "kolkata ka weather".
 const TRAILING_COMMANDS = new Set(
   words(`weather forecast lyrics lyric meaning wallpaper gif ringtone wiki`),
@@ -249,7 +249,7 @@ function distance(a, b) {
 
 // The command a plain-language request asks for, as { command, args }, or
 // null when the AI should decide. `hasTarget` is true when the message
-// mentions or replies to someone other than Nayra.
+// mentions or replies to someone other than 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟.
 export function routeRequest(
   text,
   { registry, available = commandAvailable, hasTarget = false } = {},
@@ -273,7 +273,7 @@ export function routeRequest(
     return command.name;
   };
   const [first, ...rest] = request.split(" ");
-  // Users sometimes keep the prefix: "@Nayra -play heat waves".
+  // Users sometimes keep the prefix: "@𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ -play heat waves".
   const word = first.toLowerCase().replace(/^[^a-z0-9]+/, "");
   let command = word && !CHATTY.has(word) ? known(word) : null;
   let args = rest.join(" ");

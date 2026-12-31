@@ -80,7 +80,7 @@ export default {
     {
       name: "getcard",
       moderatorOnly: true,
-      description: "Grant a card from Nayra’s catalog to a player",
+      description: "Grant a card from 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟’s catalog to a player",
     },
     {
       name: "removecard",

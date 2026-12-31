@@ -5,7 +5,7 @@ import { logText } from "../logger.js";
 import { fetchItem } from "./post-media.js";
 import { hasHost, missing, sites } from "./sites.js";
 
-// The first link of a message that Nayra can download, and what follows it.
+// The first link of a message that 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ can download, and what follows it.
 function linkIn(text, hosts) {
   for (const match of String(text ?? "").matchAll(/https?:\/\/[^\s<>]+/gi)) {
     let url;
@@ -112,7 +112,7 @@ export async function socialDownload(
       ? {}
       : {
           caption: [
-            `⬇️ *Nayra · ${platform.name}*${total > 1 ? ` · ${index}/${total}` : ""}`,
+            `⬇️ *𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · ${platform.name}*${total > 1 ? ` · ${index}/${total}` : ""}`,
             title,
           ]
             .filter(Boolean)

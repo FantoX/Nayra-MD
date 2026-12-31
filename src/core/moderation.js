@@ -5,7 +5,7 @@ import { chatbotStyles, canAutoReply } from "./chatbot.js";
 export class CommandError extends Error {
   name = "CommandError";
 }
-export const MODS_ONLY = "Only Nayra's mods can use this command.";
+export const MODS_ONLY = "Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can use this command.";
 // Commands that used to have a dash in their name. One that was disabled under
 // its old name stays disabled.
 const UNDASHED = [
@@ -61,7 +61,7 @@ export class Moderation {
     this.moderatorIds = new Set(settings.moderators ?? []);
     return settings;
   }
-  // Nayra's mods: the numbers in OWNER_NUMBERS and everyone added with addmod.
+  // 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods: the numbers in OWNER_NUMBERS and everyone added with addmod.
   // Both can do the same things. Without `settings`, uses the latest read.
   isModerator(ids, settings) {
     const added = settings?.moderators ?? [...this.moderatorIds];
@@ -119,10 +119,10 @@ export class Moderation {
         return this.change((settings) => {
           signal.throwIfAborted();
           if (overlaps(ids, botIds))
-            throw new CommandError("That's Nayra's own account.");
+            throw new CommandError("That's 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s own account.");
           if (kind === "bannedUsers" && this.isModerator(ids, settings))
             throw new CommandError(
-              "Nayra's mods are protected from bans. Remove them with delmod first.",
+              "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods are protected from bans. Remove them with delmod first.",
             );
           if (kind === "moderators" && overlaps(ids, this.owners)) {
             if (enabled) return false;

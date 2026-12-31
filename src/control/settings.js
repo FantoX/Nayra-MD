@@ -5,7 +5,7 @@ import { httpError } from "./access.js";
 
 export const editableEnvironment = Object.freeze({
   PREFIX: "Command prefix",
-  OWNER_NUMBERS: "Phone numbers that are always Nayra's mods",
+  OWNER_NUMBERS: "Phone numbers that are always 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods",
   LOG_LEVEL: "Log level",
   REVIVE_DEBUG: "Trace revive requests in logs (true/false)",
   PLUGIN_GITHUB_USER: "Official plugin account",
@@ -13,7 +13,7 @@ export const editableEnvironment = Object.freeze({
   GROQ_MODELS: "Groq text models (comma-separated)",
   AI_VOICE_ENABLED: "Allow Groq voice questions (true/false)",
   ALLOW_PM_CHATBOT:
-    "Allow Nayra's mods to enable AI replies for all PMs (true/false)",
+    "Allow 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods to enable AI replies for all PMs (true/false)",
   PM_AUTO_REPLY_LIST: "PM auto-reply list",
   PM_AUTO_REPLY_EXCEPTION: "PM auto-reply exceptions",
   CONNECT_ON_START: "Connect on startup",
@@ -33,7 +33,7 @@ export const editableEnvironment = Object.freeze({
   MAX_CONCURRENT_COMMANDS: "Concurrent chats",
   COMMAND_TIMEOUT_MS: "Command time limit in milliseconds (empty for no limit)",
   MENU_MEDIA:
-    "Nayra's picture in replies: image or MP4 (assets/ file or https URL)",
+    "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s picture in replies: image or MP4 (assets/ file or https URL)",
   AUTH_CHECKPOINT_MS: "Auth checkpoint interval in milliseconds",
 });
 

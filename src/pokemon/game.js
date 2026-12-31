@@ -315,7 +315,7 @@ export class PokemonGame {
         fail("Cannot identify this request. Send a fresh command.");
       if (command === "wilddrop") {
         if (!context.isGroup || !context.isModerator)
-          fail("Only Nayra's mods can post wild drops, and only in groups.");
+          fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can post wild drops, and only in groups.");
         if (args.length) fail("Use wilddrop without arguments.");
         return (
           (await this.dropWild(tx, context.chat, context.prefix ?? "-")) ?? {
@@ -329,7 +329,7 @@ export class PokemonGame {
         );
       if (command === "resetpokemon") {
         if (!context.isModerator)
-          fail("Only Nayra's mods can archive or restore a trainer.");
+          fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can archive or restore a trainer.");
         const [action, ...terms] = args;
         if (
           !["archive", "restore"].includes(action) ||
@@ -634,7 +634,7 @@ export class PokemonGame {
     if (next.length > 3) return { quickChoices: true, buttons: next };
     return { buttons: next };
   }
-  // What Nayra suggests, then your Pokémon's own moves, Bag, Pokémon and Run.
+  // What 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ suggests, then your Pokémon's own moves, Bag, Pokémon and Run.
   // Opening Fight, Bag or Pokémon shows only that menu's choices.
   battleControls(p, c, b, next) {
     const mine = (text, command) => ({ text, command, onlyActor: true });
@@ -828,7 +828,7 @@ export class PokemonGame {
       commands.map((command) => `\`${prefix}${command}\``).join(" · ");
     return panel(
       [
-        "🎮 *NAYRA POKÉMON*",
+        "🎮 *𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ POKÉMON*",
         "_Catch, train and battle. NC is game-only currency._",
       ],
       p

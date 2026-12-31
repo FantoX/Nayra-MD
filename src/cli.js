@@ -19,8 +19,8 @@ import {
 } from "./control/terminal.js";
 
 loadEnvironment();
-const help = `Project Nayra CLI. Everything here works over SSH, without a browser.
-Start Nayra first with npm run start:pm2 (or npm start).
+const help = `Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ CLI. Everything here works over SSH, without a browser.
+Start 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ first with npm run start:pm2 (or npm start).
 
   npm run cli -- <command> [--session main]
 
@@ -142,8 +142,8 @@ async function client(config) {
     } catch (error) {
       throw new Error(
         error.name === "TimeoutError"
-          ? "Nayra didn't answer in time. Check npm run cli -- logs, then try again."
-          : `Nayra isn't running at ${address}. Start it with npm run start:pm2 (or npm start), then try again.`,
+          ? "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ didn't answer in time. Check npm run cli -- logs, then try again."
+          : `𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ isn't running at ${address}. Start it with npm run start:pm2 (or npm start), then try again.`,
       );
     }
     if (stream && response.ok) return response.body;
@@ -152,9 +152,9 @@ async function client(config) {
     throw Object.assign(
       new Error(
         response.status === 401
-          ? "Nayra didn't accept the ADMIN_TOKEN in .env. If you changed it, restart Nayra."
+          ? "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ didn't accept the ADMIN_TOKEN in .env. If you changed it, restart 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟."
           : (result?.error ??
-              `Something other than Nayra answered at ${address}. Check WEB_PORT in .env.`),
+              `Something other than 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ answered at ${address}. Check WEB_PORT in .env.`),
       ),
       { status: response.status },
     );
@@ -329,7 +329,7 @@ async function run() {
           else if (type === "log") write(data);
         }
       } catch {}
-      throw new Error("Nayra stopped or restarted, so the live logs ended.");
+      throw new Error("𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ stopped or restarted, so the live logs ended.");
     }
     case "usage":
       return show(await api(`usage${day}`), usageText);

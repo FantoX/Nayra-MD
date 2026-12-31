@@ -3,7 +3,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { httpJson, readBody } from "../core/http.js";
 import { CommandError } from "../core/moderation.js";
 
-// How each site shows a public post. Nayra reads the site itself, so nothing
+// How each site shows a public post. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ reads the site itself, so nothing
 // stops working when some free download service disappears. Every reader
 // returns { title, items }, and every item has one or more `urls` of the same
 // media, best first. `video` marks items that must arrive as a video.

@@ -1,6 +1,6 @@
-# Project Nayra · Economy
+# Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · Economy
 
-The economy uses **Nayra Credits (NCR)**. Pokémon uses **Nayra Coins (NC)**. These wallets, inventories, rewards and database namespaces are separate. Neither currency represents money or supports cash-out.
+The economy uses **𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ Credits (NCR)**. Pokémon uses **𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ Coins (NC)**. These wallets, inventories, rewards and database namespaces are separate. Neither currency represents money or supports cash-out.
 
 Commands use your configured `PREFIX`; examples use the default `-`.
 
@@ -112,13 +112,13 @@ Lottery prizes, poker payouts and coinflip returns/refunds that exceed wallet sp
 
 ## Collectible cards
 
-Nayra uses the [Mazuko API](https://fantox-mazuko-api.vercel.app/) for new catalog cards. Use `-findcard Ellen Joe --tier=SR` for name search or `-cardcatalog --tier=UR` to browse a rarity. `-cardinfo` accepts a card name, or `d2` and `c5` for deck slot 2 and collection card 5. A name searches your own cards first and shows where each copy is (deck slot or collection number), then falls back to the catalog.
+𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ uses the [Mazuko API](https://fantox-mazuko-api.vercel.app/) for new catalog cards. Use `-findcard Ellen Joe --tier=SR` for name search or `-cardcatalog --tier=UR` to browse a rarity. `-cardinfo` accepts a card name, or `d2` and `c5` for deck slot 2 and collection card 5. A name searches your own cards first and shows where each copy is (deck slot or collection number), then falls back to the catalog.
 
 `-spawncard` offers a random card for 200 NCR. Add a rarity to choose one: `C`, `R`, `SR`, `SSR`, `UR` or `S` (any Special card). `-spawnpack` offers ten distinct catalog cards for 3,500 NCR, including one UR or Special card. The shown price is charged when the player claims the offer in the original chat.
 
 `-store` lists every shop with what it sells and how to buy there. `-eventshop`, `-t6shop` and `-mazokushop` show weekly stock; buy from the Mazoku shops with `-mazokubuy` (`-mazokushop` was `-cardsshop`). Every shop is one numbered picture, and you buy with the number or the card's name. The market, trades and auctions work the same way: a listing keeps its number until it closes, so `-buycard 3` always means the card you saw. `-deck` supports named decks and a custom background. Claimed cards fill your active deck first, up to 12 cards, and the rest go to your collection (`-coll`). `-deck` and `-coll` show the cards as one numbered picture, with the same numbers in the text. Use those numbers to move cards: `-t2deck <number>` takes one from your collection and `-t2coll <slot>` puts one back. Send several numbers to move several cards. `-deck <slot>` and `-coll <number>` show one card's details: name, rarity, source, location, lock status and card makers, with buttons to move or lock it. Use `-coll page <number>` to page through the collection. `-tradecard` (or `-tcard`) handles collectible swaps and NCR sales; `-tr` now means `-translate`. `-trade` is the Pokémon trade command.
 
-Decks, wallets, older Nayra cards and community submissions use the existing economy store. Catalog failures leave wallet balances and pending claims intact. Cached tier selection uses the bundled index. After replacing the Mazuko dataset, regenerate it with `node scripts/build-mazoku-index.js path/to/cards.json` and reload the workers.
+Decks, wallets, older 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ cards and community submissions use the existing economy store. Catalog failures leave wallet balances and pending claims intact. Cached tier selection uses the bundled index. After replacing the Mazuko dataset, regenerate it with `node scripts/build-mazoku-index.js path/to/cards.json` and reload the workers.
 
 ## Persistence
 

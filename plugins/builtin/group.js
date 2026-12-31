@@ -37,7 +37,7 @@ const FEATURES = {
   cards: ["🎴", "Card drops"],
   wild: ["🐾", "Wild Pokémon"],
   events: ["👋", "Welcome and goodbye messages"],
-  chatbot: ["💬", "AI replies when Nayra is mentioned"],
+  chatbot: ["💬", "AI replies when 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is mentioned"],
   antilink: ["🔗", "Block links from members"],
   antidel: ["🗑️", "Bring back deleted messages"],
   antistatus: ["📵", "Delete group status mentions"],
@@ -46,7 +46,7 @@ const SWITCHES = {
   antilink: [
     "🔗",
     "ANTI-LINK",
-    "Group admins, Nayra's mods and this group's own invite link are never affected.",
+    "Group admins, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods and this group's own invite link are never affected.",
   ],
   antistatus: [
     "📵",
@@ -56,12 +56,12 @@ const SWITCHES = {
   welcome: [
     "👋",
     "WELCOME MESSAGES",
-    "Nayra greets new members and says goodbye to those who leave.",
+    "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ greets new members and says goodbye to those who leave.",
   ],
   chatbotgc: [
     "💬",
     "GROUP CHATBOT",
-    "Nayra answers when someone mentions them or replies to them.",
+    "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ answers when someone mentions them or replies to them.",
   ],
   antidel: [
     "🗑️",
@@ -203,7 +203,7 @@ export default {
     },
     {
       name: "leave",
-      description: "Ask Nayra to leave this group",
+      description: "Ask 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ to leave this group",
       moderatorOnly: true,
     },
     {
@@ -256,7 +256,7 @@ export default {
         : reply(fallbackText ? `${text}\n\n${fallbackText}` : text, {
             mentions,
           });
-    // A member's photo, or this group's when they have none Nayra can see.
+    // A member's photo, or this group's when they have none 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ can see.
     const pictured = async (text, { person, mentions = [], scene } = {}) =>
       controls(text, [], {
         mentions,
@@ -696,7 +696,7 @@ export default {
         await group.setFeature(command, enabled);
         if (enabled && command === "antilink")
           return reply(
-            `antilink: on. When a member sends a link, Nayra will ${LINK_ACTIONS[(await group.settings()).antilinkAction]}.`,
+            `antilink: on. When a member sends a link, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ will ${LINK_ACTIONS[(await group.settings()).antilinkAction]}.`,
           );
         if (enabled && command === "chatbotgc") return reply(chatbotOn);
         return reply(

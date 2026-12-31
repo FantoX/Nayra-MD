@@ -168,7 +168,7 @@ export default {
     {
       name: "bag",
       aliases: ["myitems", "pokebag", "inventory", "pinventory"],
-      description: "Game inventory and Nayra Coins (NC)",
+      description: "Game inventory and 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ Coins (NC)",
     },
     {
       name: "pokemart",

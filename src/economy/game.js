@@ -1482,10 +1482,10 @@ export class EconomyGame {
           ),
         );
         p.reportAt = now;
-        return "📬 Thanks. Your report was saved for Nayra's mods.";
+        return "📬 Thanks. Your report was saved for 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods.";
       }
       case "reports": {
-        if (!c.isModerator) fail("Only Nayra's mods can view reports.");
+        if (!c.isModerator) fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can view reports.");
         const queue = (await tx.get("player-reports")) ?? [];
         return panel(
           "📬 *RECENT REPORTS*",
@@ -1561,7 +1561,7 @@ export class EconomyGame {
           reward: (amount) => this.reward(p, amount),
         });
       case "modncr": {
-        if (!c.isModerator) fail("Only Nayra's mods can adjust balances.");
+        if (!c.isModerator) fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can adjust balances.");
         const n = /^[1-9]\d{0,9}$/.test(a?.replaceAll(",", "") ?? "")
           ? Number(a.replaceAll(",", ""))
           : 0;
@@ -1578,7 +1578,7 @@ export class EconomyGame {
         return `💰 Added ${money(n)} to your wallet. Wallet: ${money(p.wallet)}.`;
       }
       case "modsc": {
-        if (!c.isModerator) fail("Only Nayra's mods can adjust balances.");
+        if (!c.isModerator) fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can adjust balances.");
         const adjustment = /^[+-]?[1-9]\d{0,5}$/.test(a ?? "") ? Number(a) : 0;
         if (!adjustment || Math.abs(adjustment) > 100_000)
           fail(
@@ -1627,8 +1627,8 @@ export class EconomyGame {
             commands.map((command) => `\`${prefix}${command}\``).join(" · ");
           return panel(
             [
-              "💠 *NAYRA ECONOMY*",
-              "_Nayra Credits (NCR) are game currency, separate from Pokémon NC._",
+              "💠 *𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ ECONOMY*",
+              "_𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ Credits (NCR) are game currency, separate from Pokémon NC._",
             ],
             [
               "💰 *Earn*",

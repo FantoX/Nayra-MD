@@ -76,7 +76,7 @@ try {
   console.log(JSON.stringify(report, null, 2));
 } catch {
   console.error(
-    "Nayra configuration is invalid. Check .env or run npm run setup.",
+    "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ configuration is invalid. Check .env or run npm run setup.",
   );
   process.exitCode = 1;
 }

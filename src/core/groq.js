@@ -10,7 +10,7 @@ export function resolveGroqKey(env, sealed = giveaway.sealed) {
   const unlock = env.GROQ_GIVEAWAY_UNLOCK_KEY?.trim();
   if (!unlock) return "";
   try {
-    const key = recordCodec(unlock, "nayra:groq-giveaway").decode(
+    const key = recordCodec(unlock, "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟:groq-giveaway").decode(
       sealed,
       "groq",
     );

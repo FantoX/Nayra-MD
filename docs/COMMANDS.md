@@ -1,4 +1,4 @@
-# Project Nayra command guide
+# Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ command guide
 
 [Project overview](../README.md) · [Feature guides](../README.md#feature-guides) · [Index](../README.md#index)
 
@@ -6,7 +6,7 @@ Examples use the default `-` prefix. If your bot uses `/`, type `/ping` instead 
 
 ## First reply
 
-Send `-ping` to the linked account from a permitted chat. The expected reply is **Pong! Nayra is here.** Then send `-menu` to see the commands installed on that bot.
+Send `-ping` to the linked account from a permitted chat. The expected reply is **Pong! 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is here.** Then send `-menu` to see the commands installed on that bot.
 
 If the bot stays silent, check **Active session → Overview** in the dashboard. Confirm that the bot is connected, then check **Settings** for its prefix and **Moderation** for private-chat access, bans and usage mode. In self mode, send the command from the linked account itself.
 
@@ -24,9 +24,9 @@ For another command, replace `joinrequests` with its name, without a second pref
 
 Send a command on its own to see what it needs: `-buycard` replies `Use -buycard <market number or card name>. See -market.` Commands that only work in groups say so when you send them in a private chat. Commands this bot hasn't set up are left out of the menu.
 
-If a command can't run or fails, Nayra says why in the chat: missing details, a permission you don't have, a limit you've reached, a site that didn't answer or a message that is too long. If Nayra was offline when you sent a command, it either runs the command once it's back or asks you to send it again. Commands more than 15 minutes old are ignored.
+If a command can't run or fails, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ says why in the chat: missing details, a permission you don't have, a limit you've reached, a site that didn't answer or a message that is too long. If 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ was offline when you sent a command, it either runs the command once it's back or asks you to send it again. Commands more than 15 minutes old are ignored.
 
-Mistyped a command? Nayra suggests the closest one with your words kept, for example `-searcj what is json?` → "Did you mean `-search what is json?`". Tap **Yes, run** to run the corrected command, or **Menu** to browse. The picture, reply or tag you sent with it is kept too. In groups, only the person who typed it can tap **Yes, run**.
+Mistyped a command? 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ suggests the closest one with your words kept, for example `-searcj what is json?` → "Did you mean `-search what is json?`". Tap **Yes, run** to run the corrected command, or **Menu** to browse. The picture, reply or tag you sent with it is kept too. In groups, only the person who typed it can tap **Yes, run**.
 
 ## Everyday examples
 
@@ -43,13 +43,13 @@ See [community workflows](DEPLOYMENT.md#community-workflows), [AI configuration]
 
 ## Broadcast a photo
 
-Only Nayra's mods can prepare a broadcast, in a private chat with Nayra. Set `BROADCAST_GROUPS` in `.env` to one to ten comma-separated WhatsApp group IDs ending in `@g.us`, then restart the bot.
+Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can prepare a broadcast, in a private chat with 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟. Set `BROADCAST_GROUPS` in `.env` to one to ten comma-separated WhatsApp group IDs ending in `@g.us`, then restart the bot.
 
 - Attach a photo and type `-broadcast preview Our meetup starts at 6 PM` as its caption.
 - To reuse an existing photo, reply to it with `-broadcast preview` to keep its caption or `-broadcast preview New caption` to replace it.
 - For text alone, send `-broadcast preview Our meetup starts at 6 PM` as a new message.
 
-Check the photo, caption and group count. Tap **Send announcement** or type the confirmation command shown within two minutes. Each group receives the announcement without the preview instructions. Nayra silently mentions every member, so everyone gets a notification without a visible list of tags. Groups are sent one at a time, with a random pause of 1 to 4 seconds between them. The result counts sends accepted by WhatsApp, not individual reads. Captions and text can contain up to 800 characters. View-once and disappearing photos are excluded.
+Check the photo, caption and group count. Tap **Send announcement** or type the confirmation command shown within two minutes. Each group receives the announcement without the preview instructions. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ silently mentions every member, so everyone gets a notification without a visible list of tags. Groups are sent one at a time, with a random pause of 1 to 4 seconds between them. The result counts sends accepted by WhatsApp, not individual reads. Captions and text can contain up to 800 characters. View-once and disappearing photos are excluded.
 
 ## Games and collections
 

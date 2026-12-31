@@ -116,7 +116,7 @@ export async function repositoryText({ signal, now = Date.now() } = {}) {
     signal?.throwIfAborted();
   }
   const text = panel(
-    ["🎀 *PROJECT NAYRA*", "_Open source on GitHub_"],
+    ["🎀 *PROJECT 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟*", "_Open source on GitHub_"],
     ...(result.blocks ?? [
       result.missing
         ? "🔒 _The repository isn't public yet. Its stars, forks and issues show up here as soon as it is._"
@@ -124,7 +124,7 @@ export async function repositoryText({ signal, now = Date.now() } = {}) {
     ]),
     [
       `🔗 ${REPO_URL}`,
-      result.blocks && "⭐ _Like Nayra? A star on GitHub helps a lot._",
+      result.blocks && "⭐ _Like 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟? A star on GitHub helps a lot._",
     ],
   );
   cached = { text, until: now + (result.blocks ? FRESH_MS : RETRY_MS) };

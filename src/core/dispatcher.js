@@ -85,10 +85,10 @@ const MAX_WAITING = 200;
 const SEARCHES_PER_MINUTE = 5;
 const RENAME_NOTICE_MS = 86_400_000;
 // A refused command always gets an answer. Repeats of the same answer to the
-// same person wait this long, so nobody can make Nayra flood a chat.
+// same person wait this long, so nobody can make 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ flood a chat.
 const NOTICE_MS = 10_000;
 const ACCESS_NOTICE_MS = 60_000;
-// Commands sent while Nayra was offline, up to this old, get one "send it
+// Commands sent while 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ was offline, up to this old, get one "send it
 // again" per chat.
 const MISSED_COMMAND_MS = 15 * 60_000;
 const NETWORK_ERRORS = new Set([
@@ -107,13 +107,13 @@ const MAX_NOTICES = 50;
 // linked account is then a personal one and must not answer other people.
 const ACCESS_NOTICES = {
   private_mode:
-    "🔒 Nayra is in private mode, so only Nayra's mods can use commands right now.",
+    "🔒 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is in private mode, so only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can use commands right now.",
   pm_disabled:
-    "🔒 Commands are turned off in private chats. Use them in a group where Nayra is a member.",
+    "🔒 Commands are turned off in private chats. Use them in a group where 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is a member.",
   user_banned:
-    "🚫 You're banned from using Nayra's commands. Ask one of Nayra's mods to lift the ban.",
+    "🚫 You're banned from using 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s commands. Ask one of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods to lift the ban.",
   group_banned:
-    "🚫 Nayra's commands are turned off in this group. One of Nayra's mods can turn them back on.",
+    "🚫 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s commands are turned off in this group. One of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can turn them back on.",
 };
 // Built-in plugins whose commands run through the shared economy game.
 const ECONOMY_PLUGINS = new Set(["economy", "casino", "social", "puzzles"]);
@@ -558,7 +558,7 @@ export class Dispatcher {
         ? await resolveIds(socket, [jid]).catch(() => [jid])
         : senderIds;
       if (overlaps(botIds, ids))
-        return displayName(socket.user?.name) || "Nayra";
+        return displayName(socket.user?.name) || "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟";
       const cached = ids.map((id) => this.contactNames.get(id)).filter(Boolean);
       const known =
         cached.find((entry) => entry.name)?.name ||
@@ -1211,7 +1211,7 @@ export class Dispatcher {
     if (blocked) {
       text = ACCESS_NOTICES[blocked] ?? MODS_ONLY;
     } else if (reason === "group_only") {
-      text = `👥 ${name} works in groups. Send it in a group where Nayra is a member.`;
+      text = `👥 ${name} works in groups. Send it in a group where 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is a member.`;
     } else if (reason === "button") {
       text = `I couldn't read that choice. Send the command again for a fresh menu, or type the command yourself (${this.config.prefix}menu lists them all).`;
     } else if (reason === "offline") {
@@ -1222,8 +1222,8 @@ export class Dispatcher {
     } else {
       const busy =
         reason === "chat_busy"
-          ? "Nayra is still working on a command in this chat."
-          : "Nayra is busy processing commands.";
+          ? "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is still working on a command in this chat."
+          : "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is busy processing commands.";
       text = `⏳ ${busy}\n${retry(Math.max(3, Math.ceil(wait / 1000)))}`;
     }
     if (!this.limiter.take(key, 1, context.noticeMs ?? NOTICE_MS)) return;
@@ -1282,7 +1282,7 @@ export class Dispatcher {
       .finally(() => this.lateNotices.delete(key));
     return false;
   }
-  // A tap on one of Nayra's own menus that can't be read or checked.
+  // A tap on one of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s own menus that can't be read or checked.
   unreadableTap(tapped, message, socket) {
     const chat = message.key.remoteJid;
     const isGroup = chat.endsWith("@g.us");
@@ -1684,7 +1684,7 @@ export class Dispatcher {
             : id === "pokemon"
               ? `Check ${prefix}party or ${prefix}bag before repeating it.`
               : ["group", "moderator"].includes(id)
-                ? "Check Nayra's WhatsApp permissions and try again."
+                ? "Check 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s WhatsApp permissions and try again."
                 : "Please try again.";
       return `⚠️ *${prefix}${invokedAs ?? target.command.name}* ${happened} ${again}`;
     };
@@ -1824,7 +1824,7 @@ export class Dispatcher {
     // The WhatsApp photo of a person or group; this group's by default.
     const photo = (jid = isGroup ? chat : undefined) =>
       this.pictures.photo(socket, jid, controller.signal);
-    // Nayra's own banner, as the picture part of a reply.
+    // 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s own banner, as the picture part of a reply.
     const banner = async () => {
       try {
         const media = await menuMedia(this.config.menuMedia);
@@ -2280,7 +2280,7 @@ export class Dispatcher {
         else
           await interactive({
             // Just the prefix is someone saying hello, not a mistake.
-            text: `I'm Nayra 👋\n${parsed?.name ? `*${prefix}${parsed.name}* isn't a valid command.\n` : ""}Send ${prefix}menu to see my commands, or try ${prefix}ping.`,
+            text: `I'm 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ 👋\n${parsed?.name ? `*${prefix}${parsed.name}* isn't a valid command.\n` : ""}Send ${prefix}menu to see my commands, or try ${prefix}ping.`,
             fallbackText: "",
             ...(await banner()),
             buttons: [
@@ -2581,7 +2581,7 @@ export class Dispatcher {
                     this.moderation.isModerator(ids, settings)
                   )
                     throw new CommandError(
-                      "Nayra's mods and Nayra's own account can't be blocked.",
+                      "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods and 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s own account can't be blocked.",
                     );
                   const id = ids.find((value) =>
                     value.endsWith("@s.whatsapp.net"),
@@ -2721,7 +2721,7 @@ export class Dispatcher {
                   assertActive();
                   if (!isModerator || !this.chatControl)
                     throw new CommandError(
-                      "Only Nayra's mods can manage sessions.",
+                      "Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can manage sessions.",
                     );
                   const result = await this.chatControl(
                     action,
@@ -2771,7 +2771,7 @@ export class Dispatcher {
                   assertActive();
                   if (!isModerator)
                     throw new CommandError(
-                      "Only Nayra's mods can change command access.",
+                      "Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can change command access.",
                     );
                   if (action === "list") return settings.disabledCommands ?? {};
                   const found = this.registry.find(input);
@@ -2853,7 +2853,7 @@ export class Dispatcher {
                   if (!isModerator) throw new CommandError(MODS_ONLY);
                   if (isGroup)
                     throw new CommandError(
-                      "Plugin files can contain private settings. Use this command in a private chat with Nayra.",
+                      "Plugin files can contain private settings. Use this command in a private chat with 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟.",
                     );
                   const found = this.registry.find(
                     name.toLowerCase().replace(this.config.prefix, ""),
@@ -3302,7 +3302,7 @@ export class Dispatcher {
         await tellSender(
           failureNotice(
             err.code === "OUTBOUND_LIMIT"
-              ? "was held back because Nayra is sending too many messages right now."
+              ? "was held back because 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is sending too many messages right now."
               : err.name === "TimeoutError" ||
                   err.message === "fetch failed" ||
                   NETWORK_ERRORS.has(err.code ?? err.cause?.code)

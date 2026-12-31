@@ -171,7 +171,7 @@ export default {
       const name = await ctx.commandRules(
         disabled ? "disable" : "enable",
         input,
-        reason || "Disabled by one of Nayra's mods.",
+        reason || "Disabled by one of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods.",
       );
       return reply(
         prefix + name + (disabled ? " is disabled." : " is enabled."),

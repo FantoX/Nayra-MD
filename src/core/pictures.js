@@ -12,7 +12,7 @@ const PHOTO_MS = 10 * 60_000;
 const MAX_PICTURE = 8_388_608;
 
 // A person's or group's WhatsApp photo, or undefined when there is none or
-// their privacy settings hide it from Nayra.
+// their privacy settings hide it from 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟.
 export async function whatsappPhoto(socket, jid, { signal, type = "image" }) {
   const address = await socket.profilePictureUrl?.(jid, type, 2500);
   signal.throwIfAborted();

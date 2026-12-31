@@ -586,7 +586,7 @@ export class CommunityWorkflows {
     const typed = c.rawText ?? c.args.join(" ");
     if (c.command === "remind") {
       if (c.isGroup)
-        fail("Set personal reminders in a private chat with Nayra.");
+        fail("Set personal reminders in a private chat with 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟.");
       if (action === "list" || action === "show")
         return this.jobView(c, action, args);
       if (action === "cancel") {
@@ -657,7 +657,7 @@ export class CommunityWorkflows {
     }
     if (["report", "modreport"].includes(c.command)) {
       await this.report(c.chat, c.actor, c.quoted, c.args.join(" "));
-      return { text: "📬 Thanks. Nayra's mods have your report." };
+      return { text: "📬 Thanks. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods have your report." };
     }
     if (c.command === "event") {
       const result = await this.event(c, action ?? "list", args);

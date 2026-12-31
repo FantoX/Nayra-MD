@@ -114,7 +114,7 @@ function slotMarkup(card, number, { left, top }, hasArt) {
       badge
     );
   const { color } = style(card);
-  // Nayra's own first-edition cards use numbered tiers.
+  // 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s own first-edition cards use numbered tiers.
   const label = tierOf(card)
     ? style(card).label
     : /^\d$/.test(card.tier ?? "")

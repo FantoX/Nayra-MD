@@ -385,7 +385,7 @@ export class YouTubeDownloads {
             durationLabel(info.durationSec) || logText(match?.duration, 32);
           return {
             text: [
-              `🎬 *Nayra · YouTube*\n\n*${title(info)}*`,
+              `🎬 *𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · YouTube*\n\n*${title(info)}*`,
               [channel && `👤 ${channel}`, duration && `⏱️ ${duration}`]
                 .filter(Boolean)
                 .join("  ·  "),
@@ -410,7 +410,7 @@ export class YouTubeDownloads {
         } else
           return {
             guard,
-            text: `*Nayra · YouTube*\n${title(info)}\n\n${info.fallback ? "Using the fallback API; original quality is available.\n" : ""}What would you like to download?`,
+            text: `*𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · YouTube*\n${title(info)}\n\n${info.fallback ? "Using the fallback API; original quality is available.\n" : ""}What would you like to download?`,
             buttons: ["audio", "video"].map((type) => ({
               text: type === "audio" ? "Audio" : "Video",
               command: `ytdl ${id} ${type}`,

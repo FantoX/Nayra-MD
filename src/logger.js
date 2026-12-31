@@ -63,7 +63,7 @@ const clock = new Intl.DateTimeFormat("en-GB", {
   timeZoneName: "short",
 });
 const events = {
-  control_panel_ready: "Project Nayra control panel ready",
+  control_panel_ready: "Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ control panel ready",
   insecure_http_enabled:
     "Remote HTTP access enabled: login tokens and panel traffic are unencrypted",
   session_worker_ready: "Bot worker ready",
@@ -75,7 +75,7 @@ const events = {
   session_start_failed: "Bot worker could not start",
   session_memory_restart: "Restarting bot after its memory limit",
   persona_fallback:
-    "Nayra's stored system prompt is missing or was edited, so the basic prompt is in use",
+    "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s stored system prompt is missing or was edited, so the basic prompt is in use",
   session_worker_starting: "Starting bot worker",
   session_worker_stopping: "Stopping bot worker",
   session_worker_exited: "Bot worker exited",
@@ -93,7 +93,7 @@ const events = {
   youtube_server_blocked:
     "YouTube wants this server to sign in, which is common on a VPS. Set YT_COOKIES in .env (see YouTube downloads in docs/DEPLOYMENT.md)",
   revive_debug: "Revive debug",
-  panel_stopped: "Project Nayra stopped",
+  panel_stopped: "Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ stopped",
   panel_failed: "Control panel failed",
   panel_lease_held:
     "Cannot start: another process still holds the database lease",
@@ -122,7 +122,7 @@ function releaseLog(row, paint) {
   const local =
     row.version ??
     (row.commit ? `git ${row.commit.slice(0, 12)}` : "development build");
-  const line = (tone, text) => paint(tone, `[ NAYRA ] ${text}`) + "\n";
+  const line = (tone, text) => paint(tone, `[ 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ ] ${text}`) + "\n";
   switch (row.event) {
     case "release_start":
       return (

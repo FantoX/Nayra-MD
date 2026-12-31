@@ -9,7 +9,7 @@ export class PluginError extends Error {
   name = "PluginError";
 }
 export const MAX_PLUGIN_BYTES = 1_048_576;
-// Commands only Nayra's mods can use. The bot's owners are mods like any
+// Commands only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can use. The bot's owners are mods like any
 // other; plugins written before that may still say `ownerOnly`.
 export const modsOnly = (command) =>
   Boolean(command.moderatorOnly || command.ownerOnly);

@@ -1,8 +1,8 @@
-# Project Nayra · Pokémon RPG
+# Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · Pokémon RPG
 
 A persistent WhatsApp RPG with an original campaign inspired by FireRed and Emerald: **33 connected locations, 25 story opponents, eight Kanto badges, the Elite Four/Champion and a Hoenn Frontier expedition**. The existing collection, wild encounters, group gyms and trainer commands remain available.
 
-Examples use `-`; all commands and text alternatives follow your configured `PREFIX`. Pokémon **Nayra Coins (NC)** are separate from the [NCR economy](ECONOMY.md).
+Examples use `-`; all commands and text alternatives follow your configured `PREFIX`. Pokémon **𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ Coins (NC)** are separate from the [NCR economy](ECONOMY.md).
 
 ```text
 -startjourney bulbasaur
@@ -23,7 +23,7 @@ Choose one of 27 regional starters. A new trainer receives a level-5 Pokémon, 2
 
 Replies end with **WHAT NEXT**: one to three commands that make sense right now, in order. The buttons run the same commands, and the first button is always the first suggestion. If you only ever follow that one, you can finish the whole story.
 
-| Situation                                        | What Nayra suggests                                                                             |
+| Situation                                        | What 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ suggests                                                                             |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | A healthy wild Pokémon                           | The move that weakens it without making it faint                                                |
 | A weak wild Pokémon                              | The best ball you own, with your catch chance                                                   |
@@ -33,7 +33,7 @@ Replies end with **WHAT NEXT**: one to three commands that make sense right now,
 | A Pokémon that can evolve or learn a better move | The exact command for it                                                                        |
 | Nothing urgent                                   | The next gym, trainer, quest or place in the story, or training if your team is too weak for it |
 
-A command that can't run says why and suggests what fixes it. For example, `-evolve 1` on a level-5 Charmander replies that Charmeleon needs Lv.16. In battles between two people, Nayra explains whose turn it is but doesn't pick moves for anyone.
+A command that can't run says why and suggests what fixes it. For example, `-evolve 1` on a level-5 Charmander replies that Charmeleon needs Lv.16. In battles between two people, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ explains whose turn it is but doesn't pick moves for anyone.
 
 ## World and story
 
@@ -87,7 +87,7 @@ Supported held items include Leftovers, Oran/Lum Berries, type boosters, King's 
 
 ## Battles
 
-A battle plays like the original games. The buttons are your Pokémon's own moves, then Bag, Pokémon and Run. If Nayra suggests something else, such as a potion or a ball, that comes first. You can type everything too:
+A battle plays like the original games. The buttons are your Pokémon's own moves, then Bag, Pokémon and Run. If 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ suggests something else, such as a potion or a ball, that comes first. You can type everything too:
 
 | Menu       | Typed command                                              | What it does                                                            |
 | ---------- | ---------------------------------------------------------- | ----------------------------------------------------------------------- |

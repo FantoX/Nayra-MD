@@ -1,7 +1,7 @@
 # Solitaire — logical requirements
 
-**Project:** Project Nayra  
-**Bot-facing name:** Nayra  
+**Project:** Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟  
+**Bot-facing name:** 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟  
 **Game:** Single-player Klondike Solitaire / Patience  
 **Status:** Implemented locally; acceptance contract and operating rules  
 **Date:** 2 November 2026
@@ -12,7 +12,7 @@ Add a persistent Solitaire game that people can play in two ways: with buttons a
 
 The game includes Draw 1 and Draw 3, saved games, legal moves, hints, undo/redo, same-deal restart, automatic finishing of an eligible endgame, personal statistics, and a written board when the picture can't be sent. It works in private chats and groups, subject to the bot's existing usage policy.
 
-The exact Nayra rules below are the product contract. Klondike implementations differ on stock passes, partial sequences, and foundation returns; those choices must not depend on an unspecified library default. [Bicycle's Klondike guide](https://lb.bicyclecards.com/how-to-play/klondike) provides the basic deal and building rules; [Brainium's Draw 3 guide](https://brainium.helpshift.com/hc/en/3-solitaire/faq/541-what-is-draw-3-in-solitaire/) describes the stock/waste behavior used here.
+The exact 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ rules below are the product contract. Klondike implementations differ on stock passes, partial sequences, and foundation returns; those choices must not depend on an unspecified library default. [Bicycle's Klondike guide](https://lb.bicyclecards.com/how-to-play/klondike) provides the basic deal and building rules; [Brainium's Draw 3 guide](https://brainium.helpshift.com/hc/en/3-solitaire/faq/541-what-is-draw-3-in-solitaire/) describes the stock/waste behavior used here.
 
 Leaderboards are scoped to the current chat and bot account, with separate Draw 1 and Draw 3 rankings; section 18 defines the ranking contract.
 
@@ -22,7 +22,7 @@ No wagers, entry fees, economy transfers, Pokémon currency, reward farming, cro
 
 - One active board per **bot session + chat + player**. Several people can play independent games in the same group.
 - A player's PM board, each group board, and boards on other bot accounts are independent.
-- Use Nayra's resolved canonical player identity, including its PN/LID mapping. Do not create separate saves for alternate identifiers of the same account. If identity cannot be resolved safely, ask the player to retry; do not assign a guessed owner.
+- Use 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s resolved canonical player identity, including its PN/LID mapping. Do not create separate saves for alternate identifiers of the same account. If identity cannot be resolved safely, ask the player to retry; do not assign a guessed owner.
 - Only the board's player can change its cards, undo/redo, restart, finish automatically, or abandon it. Group admin status does not permit arbitrary moves on another player's board.
 - Help and generic start controls remain usable by everyone allowed to use the bot. Existing shared group menus must not gain a global source-user lock.
 - A tap on another player's gameplay control must never modify either player's board. Give a concise explanation and the command to open/start the tapper's own game.
@@ -68,7 +68,7 @@ Within stored pile arrays, order is **bottom to top**; the last element is the t
 
 - Build downward by one rank, alternating colors. A black 7 may receive a red 6.
 - Move one exposed card or a valid face-up suffix of a tableau column. Every card above the selected card moves with it; no gaps or cards left floating behind.
-- The whole moved suffix must already be descending and alternating. Partial suffix moves are permitted in Nayra's variant.
+- The whole moved suffix must already be descending and alternating. Partial suffix moves are permitted in 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s variant.
 - An empty tableau accepts a King, alone or at the bottom of a valid moved suffix.
 - Never select or reveal a face-down card directly. When a move exposes a face-down tableau top, flip it automatically within the same saved action.
 - A column must not retain a face-down top when it contains cards.
@@ -98,7 +98,7 @@ Reject an empty source, invalid pile, impossible count, same-source/destination 
 - When both stock and waste are empty, Draw/Recycle is unavailable. Tableau/foundation play can continue.
 - A recycle increments the redeal count once. Initial access to stock is pass 1; the displayed pass is `redeals + 1`.
 
-These are Nayra's unlimited-pass practice rules, consistent with [Brainium's documented non-Vegas recycling behavior](https://brainium.helpshift.com/hc/en/3-solitaire/faq/541-what-is-draw-3-in-solitaire/).
+These are 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s unlimited-pass practice rules, consistent with [Brainium's documented non-Vegas recycling behavior](https://brainium.helpshift.com/hc/en/3-solitaire/faq/541-what-is-draw-3-in-solitaire/).
 
 ## 7. Command contract
 
@@ -262,7 +262,7 @@ Retain at most one current/final board slot per player/chat. Terminal board/hist
 
 - Existing public/private/self mode, PM enable/disable, bans, actor resolution, group membership checks and command/outbound rate limits remain authoritative.
 - PM commands must not call a group-only metadata path. In groups, verify membership using existing helpers when required.
-- Persist through Nayra's existing encryption; do not invent another key format or store raw cards in an unencrypted side file.
+- Persist through 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s existing encryption; do not invent another key format or store raw cards in an unencrypted side file.
 - Log command/action outcome, bot session, ordinary safe source/sender metadata, duration and renderer failures. Never log complete game records, hidden cards, original shuffle, credentials or ordinary chat messages.
 - Guard both duplicate request IDs and game revisions. Serialize competing operations so two simultaneous moves cannot consume the same waste card.
 - Lazy-load the game service/renderer. Do not retain every active board or generated image in a process-wide map.
@@ -272,7 +272,7 @@ Retain at most one current/final board slot per player/chat. Terminal board/hist
 - Release SVG/image buffers after delivery. No per-game interval, browser process, temporary media accumulation or asset download during play.
 - Use existing command deadlines and cancellation. Do not increase global timeouts, remove throttles or add a mandatory npm package just for Solitaire.
 
-## 16. Nayra integration
+## 16. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ integration
 
 | File                             | Responsibility                                                                            |
 | -------------------------------- | ----------------------------------------------------------------------------------------- |

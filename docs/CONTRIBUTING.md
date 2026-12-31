@@ -1,6 +1,6 @@
 # Contributing plugins
 
-A Nayra plugin is one ES-module JavaScript file. Publish it as a Gist or any public HTTPS URL that returns the file's text. No JSON manifest, archive, repository clone, or plugin subfolder is required.
+A 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ plugin is one ES-module JavaScript file. Publish it as a Gist or any public HTTPS URL that returns the file's text. No JSON manifest, archive, repository clone, or plugin subfolder is required.
 
 ```js
 export default {
@@ -19,7 +19,7 @@ export default {
 };
 ```
 
-One of Nayra's mods installs it with `-install <url>` and removes it with `-uninstall greetings`. Use the configured bot prefix if it differs from `.`. A Gist containing several JavaScript files needs a raw file URL, file anchor, or `?file=greetings.js` selector.
+One of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods installs it with `-install <url>` and removes it with `-uninstall greetings`. Use the configured bot prefix if it differs from `.`. A Gist containing several JavaScript files needs a raw file URL, file anchor, or `?file=greetings.js` selector.
 
 ## Metadata
 
@@ -27,7 +27,7 @@ One of Nayra's mods installs it with `-install <url>` and removes it with `-unin
 - `commands`: up to 128 command names or command objects. A command starts with a letter and contains up to 32 lowercase letters, numbers or hyphens.
 - `description`: optional default description for the plugin's commands, up to 200 characters.
 - `version`: optional `major.minor.patch` string, default `1.0.0`.
-- `moderatorOnly` and `groupOnly`: optional boolean defaults for every command. `moderatorOnly` limits a command to Nayra's mods. The older `ownerOnly` still works and means the same.
+- `moderatorOnly` and `groupOnly`: optional boolean defaults for every command. `moderatorOnly` limits a command to 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods. The older `ownerOnly` still works and means the same.
 - `run(context)`: the handler. Multiple commands can share a switch or ordinary conditionals.
 
 Command objects can also carry these optional fields. The dispatcher and the menu apply them, so the handler doesn't need to:
@@ -92,7 +92,7 @@ export default {
 };
 ```
 
-Use **canonical commands without a prefix**; Nayra adds the active account prefix to the visible typed alternatives. A command button follows the same dispatcher, bans, modes, metadata permissions, group-admin checks, message deduplication, and rate limits as a typed command. Display labels never execute as commands. Responses in native-flow, legacy button, list, and template containers are accepted only when their ID was signed by Nayra for that account and chat.
+Use **canonical commands without a prefix**; 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ adds the active account prefix to the visible typed alternatives. A command button follows the same dispatcher, bans, modes, metadata permissions, group-admin checks, message deduplication, and rate limits as a typed command. Display labels never execute as commands. Responses in native-flow, legacy button, list, and template containers are accepted only when their ID was signed by 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ for that account and chat.
 
 Supported button descriptors contain `text` and exactly one of:
 
@@ -100,9 +100,9 @@ Supported button descriptors contain `text` and exactly one of:
 - `url`: an HTTPS URL without embedded credentials; it opens in the user's client.
 - `copy`: a nonempty value up to 1,024 characters, such as an authorized group invite URL.
 
-Nayra leaves out a button that would only repeat the command that produced the reply. Set `again: true` on the button to keep it, for example for a daily action that isn't ready yet.
+𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ leaves out a button that would only repeat the command that produced the reply. Set `again: true` on the button to keep it, for example for a daily action that isn't ready yet.
 
-Use up to three buttons. `sections` renders up to ten numbered text choices across three headings. Add `listTitle` (up to 20 characters) to send those choices as tappable quick replies instead. Nayra never sends WhatsApp's native list selector: only Android shows it, while iPhone hides the message and WhatsApp Web shows an error. For the same reason, link and copy buttons are typed in the text when the message also has command buttons, and copy buttons are always typed in groups. With no buttons, Nayra sends an ordinary text or media message:
+Use up to three buttons. `sections` renders up to ten numbered text choices across three headings. Add `listTitle` (up to 20 characters) to send those choices as tappable quick replies instead. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ never sends WhatsApp's native list selector: only Android shows it, while iPhone hides the message and WhatsApp Web shows an error. For the same reason, link and copy buttons are typed in the text when the message also has command buttons, and copy buttons are always typed in groups. With no buttons, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ sends an ordinary text or media message:
 
 ```js
 await interactive({
@@ -144,9 +144,9 @@ export default {
 };
 ```
 
-`group.info()` returns a copy of fresh metadata, and `group.requireAdmin(requireBotAdmin = true)` accepts the group's admins, and Nayra's mods where Nayra is an admin. `group.participants("promote" | "demote" | "remove")` resolves the message target and protects Nayra's mods and the group's creator from removal and demotion. Other actions are `subject(text)`, `description(text)`, `announcement(closed)`, `invite(revoke = false)`, `deleteQuoted()`, `picture()`, and `leave()`. `leave()` requires one of Nayra's mods. All mutations check the command's cancellation signal and share the account's outgoing action budget; each command can perform at most two mutations and two replies.
+`group.info()` returns a copy of fresh metadata, and `group.requireAdmin(requireBotAdmin = true)` accepts the group's admins, and 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods where 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is an admin. `group.participants("promote" | "demote" | "remove")` resolves the message target and protects 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods and the group's creator from removal and demotion. Other actions are `subject(text)`, `description(text)`, `announcement(closed)`, `invite(revoke = false)`, `deleteQuoted()`, `picture()`, and `leave()`. `leave()` requires one of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods. All mutations check the command's cancellation signal and share the account's outgoing action budget; each command can perform at most two mutations and two replies.
 
-`group.settings()` reads group features; `group.setFeature("welcome" | "antilink" | "antidel" | "chatbotgc", enabled)` requires group-admin access, with bot-admin access also needed for anti-link. `group.setAntilinkAction("delete" | "kick" | "both")` chooses what anti-link does with a member's link; Nayra's mods, group admins and the group's creator are never removed, and neither is anyone who sends a link inside a Nayra command. Group chatbot also requires host Gemini configuration. The built-in group handler supplies the live event processing. Built-in moderator mutations and source-file export are reserved for the built-in moderator plugin. Generic `media()` excludes view-once content; explicit revival is handled only by the built-in core command.
+`group.settings()` reads group features; `group.setFeature("welcome" | "antilink" | "antidel" | "chatbotgc", enabled)` requires group-admin access, with bot-admin access also needed for anti-link. `group.setAntilinkAction("delete" | "kick" | "both")` chooses what anti-link does with a member's link; 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods, group admins and the group's creator are never removed, and neither is anyone who sends a link inside a 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ command. Group chatbot also requires host Gemini configuration. The built-in group handler supplies the live event processing. Built-in moderator mutations and source-file export are reserved for the built-in moderator plugin. Generic `media()` excludes view-once content; explicit revival is handled only by the built-in core command.
 
 `group.joinRequests()` returns current pending `{ jid, requestedAt }` applicants to group admins. `group.joinRequest("approve" | "reject", jid)` rechecks the pending list, resolves verified identities and validates WhatsApp's result; `group.joinApproval(enabled)` changes the WhatsApp join-approval setting. All three require the sender and bot to be WhatsApp group admins. Mutations retain cancellation and action-budget checks.
 
@@ -154,7 +154,7 @@ The `pokemon()` and `economy()` capabilities belong only to their trusted built-
 
 ## Official discovery
 
-The official account is configured through `PLUGIN_GITHUB_USER`, default `FantoX`. `-pluginlist` reads that account's public GitHub Gists and includes JavaScript files whose Gist description mentions `Nayra` or whose filename ends in `.nayra.js` / `.nayra.mjs`.
+The official account is configured through `PLUGIN_GITHUB_USER`, default `FantoX`. `-pluginlist` reads that account's public GitHub Gists and includes JavaScript files whose Gist description mentions `𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟` or whose filename ends in `.nayra.js` / `.nayra.mjs`.
 
 For inclusion in the official account, submit your plugin for maintainer review. A third-party Gist remains directly installable by URL without appearing in the official catalog. Discovery does not download or execute listed code. The catalog scans at most 500 Gists and caches results for five minutes; it never needs a GitHub token.
 
@@ -162,18 +162,18 @@ Do not publish credentials. Review the source before installation. Download vali
 
 ## Runtime changes
 
-Uninstall the old name, then install its replacement URL. Each version gets a content-addressed file, so Node can import the new content without restarting. Unchanged content reuses the same module. Node retains previously imported modules until process restart; Nayra caps this at 512 loaded versions and asks for a restart at that limit.
+Uninstall the old name, then install its replacement URL. Each version gets a content-addressed file, so Node can import the new content without restarting. Unchanged content reuses the same module. Node retains previously imported modules until process restart; 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ caps this at 512 loaded versions and asks for a restart at that limit.
 
 Plugins are shared by accounts running from the same installation. Their saved `db` values remain separate by account. Uninstalling a plugin preserves its saved data.
 
-## Nayra's system prompt
+## 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s system prompt
 
-Nayra's system prompt is maintained by the project owner and stored obfuscated in `src/core/persona.sealed.json`. Pull requests that change it are not accepted. If you think the prompt should change, open an issue describing the behaviour you want.
+𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s system prompt is maintained by the project owner and stored obfuscated in `src/core/persona.sealed.json`. Pull requests that change it are not accepted. If you think the prompt should change, open an issue describing the behaviour you want.
 
-If the file is edited or damaged, Nayra ignores it, uses a short basic prompt instead and logs a warning at startup.
+If the file is edited or damaged, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ ignores it, uses a short basic prompt instead and logs a warning at startup.
 
 For the owner:
 
 1. `npm run prompt:open` writes the current prompt to `prompt/nayra.txt`. Git ignores this file.
 2. Edit `prompt/nayra.txt`.
-3. `npm run prompt:seal` writes the new obfuscated prompt. Commit `src/core/persona.sealed.json` and restart Nayra.
+3. `npm run prompt:seal` writes the new obfuscated prompt. Commit `src/core/persona.sealed.json` and restart 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟.

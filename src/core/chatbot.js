@@ -31,13 +31,13 @@ export const WEB_SEARCH_TOOL = Object.freeze({
 });
 const WEB_SEARCH_HINT =
   "You can search the web with the web_search tool. Use it when the answer needs current or specific facts you are unsure about, rather than saying you cannot browse.";
-// Lets the model look up Nayra's commands and run them for the user.
+// Lets the model look up 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s commands and run them for the user.
 export const FIND_COMMANDS_TOOL = Object.freeze({
   type: "function",
   function: {
     name: "find_commands",
     description:
-      "Search Nayra's installed WhatsApp commands by what the user wants to do. Returns command names, aliases, descriptions, who can use them, and whether they run immediately or need the user to tap Run it.",
+      "Search 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s installed WhatsApp commands by what the user wants to do. Returns command names, aliases, descriptions, who can use them, and whether they run immediately or need the user to tap Run it.",
     parameters: {
       type: "object",
       properties: {
@@ -56,7 +56,7 @@ export const RUN_COMMAND_TOOL = Object.freeze({
   function: {
     name: "run_command",
     description:
-      "Run one Nayra command for the user, exactly as if they typed it. Use only command names returned by find_commands. Commands that only show information run now and their output is the answer; commands that change something are sent to the user to confirm with a tap.",
+      "Run one 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ command for the user, exactly as if they typed it. Use only command names returned by find_commands. Commands that only show information run now and their output is the answer; commands that change something are sent to the user to confirm with a tap.",
     parameters: {
       type: "object",
       properties: {
@@ -76,7 +76,7 @@ export const RUN_COMMAND_TOOL = Object.freeze({
 });
 const AGENT_STEPS = 5;
 const commandHint = ({ prefix }) =>
-  `You are inside the Nayra WhatsApp bot and can use its commands (prefix "${prefix}"). When the user asks Nayra to do something a command can do (for example "play heat waves", "remind me…", "show my wallet", "weather in Delhi", "lyrics of perfect"), do it with the command instead of answering yourself: never answer such a request with your own text, lyrics, weather or links. Call find_commands to find it, then always call run_command with the full arguments, even when the command changes something: Nayra itself shows the user a confirmation button for those. Never tell the user to tap a button or "Run it" yourself. When they only ask how to do something or which command to use, call find_commands and suggest the command with a short usage example, such as \`${prefix}sticker\`. Never invent command names; use only names from find_commands. If a command needs a replied-to image, video or a mention the message doesn't have, tell the user how to provide it instead of running it. For ordinary conversation, just answer.`;
+  `You are inside the 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ WhatsApp bot and can use its commands (prefix "${prefix}"). When the user asks 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ to do something a command can do (for example "play heat waves", "remind me…", "show my wallet", "weather in Delhi", "lyrics of perfect"), do it with the command instead of answering yourself: never answer such a request with your own text, lyrics, weather or links. Call find_commands to find it, then always call run_command with the full arguments, even when the command changes something: 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ itself shows the user a confirmation button for those. Never tell the user to tap a button or "Run it" yourself. When they only ask how to do something or which command to use, call find_commands and suggest the command with a short usage example, such as \`${prefix}sticker\`. Never invent command names; use only names from find_commands. If a command needs a replied-to image, video or a mention the message doesn't have, tell the user how to provide it instead of running it. For ordinary conversation, just answer.`;
 
 // WhatsApp formatting: models often write Markdown (**bold**, ### headings),
 // which WhatsApp shows literally.

@@ -7,11 +7,11 @@ export default {
       name: "ask",
       requires: ["@groqKey"],
       aliases: ["ai", "chat"],
-      description: "Ask Nayra directly or reply to a message or caption",
+      description: "Ask 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ directly or reply to a message or caption",
     },
     {
       name: "greet",
-      description: "Greet Nayra and open its menu",
+      description: "Greet 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ and open its menu",
     },
     {
       name: "aimemory",
@@ -30,7 +30,7 @@ export default {
       const message =
         "👋 Hi " +
         (senderName || "there") +
-        "! Open the menu to browse Nayra's commands.";
+        "! Open the menu to browse 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s commands.";
       return ctx.interactive
         ? ctx.interactive({
             ...(await ctx.banner?.()),
@@ -81,7 +81,7 @@ export default {
     } catch (err) {
       signal.throwIfAborted();
       log.warn({ err }, "assistant_answer_failed");
-      return reply("Nayra couldn't get an AI answer. Try again shortly.");
+      return reply("𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ couldn't get an AI answer. Try again shortly.");
     }
     return reply(answer);
   },
