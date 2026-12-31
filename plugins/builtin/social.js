@@ -35,7 +35,7 @@ export default {
     },
     {
       name: "haigusha",
-      description: "Meet a fictional character in Nayra’s relationship game",
+      description: "Meet a fictional character in 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟’s relationship game",
     },
     {
       name: "dating",

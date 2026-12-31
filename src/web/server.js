@@ -192,7 +192,7 @@ export function createWebServer({
         return json(200, {
           actor: access.public(actor),
           csrf: auth.csrf ?? null,
-          product: "Project Nayra",
+          product: "Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟",
           timezone: "UTC",
         });
       if (req.method === "POST") {

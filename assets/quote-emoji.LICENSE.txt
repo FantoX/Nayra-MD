@@ -1,4 +1,4 @@
-Nayra quote stickers use the Google Noto emoji sprites from emoji-data v16.0.0.
+𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ quote stickers use the Google Noto emoji sprites from emoji-data v16.0.0.
 Source: https://github.com/iamcal/emoji-data/releases/tag/v16.0.0
 Artwork: https://github.com/googlefonts/noto-emoji
 The clean Google 20px sheet was palette-compressed. emoji.json was reduced to sprite positions.

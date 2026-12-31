@@ -4,7 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 export const GOOGLEBOT =
   "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
 // These services answer 403 to a Googlebot outside Google's network, so they
-// get Nayra's own name.
+// get 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s own name.
 const REFUSES_GOOGLEBOT =
   /(?:^|\.)(?:espn\.com|nekos\.best|wiki[mp]edia\.org)$/;
 const userAgent = (host) =>

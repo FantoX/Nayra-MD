@@ -1,4 +1,4 @@
-// Owner tool for Nayra's obfuscated system prompt.
+// Owner tool for 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s obfuscated system prompt.
 //   npm run prompt:seal   prompt/nayra.txt -> src/core/persona.sealed.json
 //   npm run prompt:open   src/core/persona.sealed.json -> prompt/nayra.txt
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,7 +15,7 @@ if (action === "seal") {
     throw new Error("Could not verify the sealed prompt. Nothing was changed.");
   writeFileSync(sealed, JSON.stringify({ prompt }, null, 2) + "\n");
   console.log(
-    `Sealed ${text.length} characters into src/core/persona.sealed.json. Restart Nayra to use it.`,
+    `Sealed ${text.length} characters into src/core/persona.sealed.json. Restart 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ to use it.`,
   );
 } else if (action === "open") {
   const text = unpackPersona(JSON.parse(readFileSync(sealed, "utf8")).prompt);

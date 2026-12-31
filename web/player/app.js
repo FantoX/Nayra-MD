@@ -153,7 +153,7 @@ signOut.addEventListener("click", async () => {
   signOut.disabled = true;
   try {
     await api("logout");
-    stop("Signed out. Ask Nayra for a new link to return.");
+    stop("Signed out. Ask 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ for a new link to return.");
   } catch (error) {
     notice.textContent = error.message;
   } finally {

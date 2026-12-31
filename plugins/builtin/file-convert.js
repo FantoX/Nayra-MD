@@ -830,9 +830,9 @@ export default {
       reply(
         `Send ${what} with ${prefix}${command} as the caption, or reply to it with ${prefix}${command}.`,
       );
-    const packName = process.env.STICKER_PACK?.trim() || "Nayra";
+    const packName = process.env.STICKER_PACK?.trim() || "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟";
     const authorName =
-      process.env.STICKER_AUTHOR?.trim() || senderName || "Nayra";
+      process.env.STICKER_AUTHOR?.trim() || senderName || "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟";
     const sendSticker = async (
       sharp,
       data,

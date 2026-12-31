@@ -276,7 +276,7 @@ function lock(announce = true) {
   $("lock").hidden = true;
   $("identity").hidden = true;
   $("view-content").replaceChildren();
-  document.title = "Project Nayra · Control panel";
+  document.title = "Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · Control panel";
   if (announce) $("unlock-error").textContent = "Signed out.";
   $("token").focus();
 }
@@ -361,7 +361,7 @@ function setHeader() {
   $("view-eyebrow").textContent = state.selected
     ? `Bot · ${state.selected}`
     : "Bots";
-  document.title = `${title} · ${state.selected} · Project Nayra`;
+  document.title = `${title} · ${state.selected} · Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟`;
   const current = state.sessions.find(
     (item) => item.session === state.selected,
   );

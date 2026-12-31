@@ -6,8 +6,8 @@ import { parseArgs, parseEnv } from "node:util";
 import { pathToFileURL } from "node:url";
 import { readPanelConfig } from "../src/config.js";
 
-const begin = "# BEGIN NAYRA VPS";
-const end = "# END NAYRA VPS";
+const begin = "# BEGIN 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ VPS";
+const end = "# END 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ VPS";
 const fragment = "data/vps/nayra.caddy";
 
 function port(value, label) {
@@ -204,7 +204,7 @@ async function run() {
       if ((await response.json()).error !== "Sign in to continue.")
         throw new Error("Unexpected sign-in response");
       console.log(
-        "HTTPS and the Nayra sign-in endpoint are reachable at " + origin + ".",
+        "HTTPS and the 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ sign-in endpoint are reachable at " + origin + ".",
       );
     } catch {
       throw new Error(
@@ -251,7 +251,7 @@ async function run() {
         " to Caddy's global options for IP access.",
     );
   console.log(
-    "Install the Caddy fragment and restart Nayra using the Remote access section in docs/DEPLOYMENT.md.",
+    "Install the Caddy fragment and restart 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ using the Remote access section in docs/DEPLOYMENT.md.",
   );
 }
 
@@ -262,7 +262,7 @@ if (
   run().catch((error) => {
     console.error(
       error.code
-        ? "VPS setup could not write or read its files. Check permissions and run it from the Nayra checkout."
+        ? "VPS setup could not write or read its files. Check permissions and run it from the 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ checkout."
         : error.message,
     );
     process.exitCode = 1;

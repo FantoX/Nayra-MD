@@ -40,7 +40,7 @@ const cardName = (card) =>
 const cardTier = (card) =>
   card.mazoku?.tier ?? card.custom?.tier ?? catalog[card.code]?.[1] ?? "?";
 // Mazoku cards are C, R, SR, SSR or UR, and that is how every card is shown.
-// Nayra's own and community cards are saved with the numbers 1 to 6.
+// 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s own and community cards are saved with the numbers 1 to 6.
 const rarityOf = (value) =>
   value === "S" ? "Special" : (mazokuFilter(String(value)) ?? "?");
 const rarity = (card) => rarityOf(cardTier(card));
@@ -499,7 +499,7 @@ async function inspectCard(tx, card, context, collection) {
     );
   }
   return detailsText(
-    [...heading, "🔮 *Source:* Nayra · First Edition", ...owned],
+    [...heading, "🔮 *Source:* 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · First Edition", ...owned],
     typed,
   );
 }
@@ -1033,7 +1033,7 @@ export async function collectibleCommand(tx, player, context, wallet) {
       tx.set(`card-art:${entry.id}`, {
         jpeg: context.cardUpload.toString("base64"),
       });
-      return `🖼️ Submitted *${name}* for review by Nayra's mods.\nCheck on it with ${prefix}uploadinfo ${entry.no}.`;
+      return `🖼️ Submitted *${name}* for review by 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods.\nCheck on it with ${prefix}uploadinfo ${entry.no}.`;
     }
     if (command === "cstore" && first !== "info") {
       const rows = entries.filter((item) => item.status === "approved");
@@ -1064,7 +1064,7 @@ export async function collectibleCommand(tx, player, context, wallet) {
     }
     if (command === "myuploads" || (command === "approve" && !first)) {
       if (command === "approve" && !context.isModerator)
-        fail("Only Nayra's mods can review cards.");
+        fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can review cards.");
       const rows = entries.filter((item) =>
         command === "approve"
           ? item.status === "pending"
@@ -1091,7 +1091,7 @@ export async function collectibleCommand(tx, player, context, wallet) {
     if (!entry) fail("That card submission is unavailable.");
     if (["approve", "reject"].includes(command)) {
       if (!context.isModerator || entry.status !== "pending")
-        fail("Only Nayra's mods can review pending cards.");
+        fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can review pending cards.");
       if (command === "reject") {
         entry.status = "rejected";
         tx.set(`card-art:${entry.id}`, null);
@@ -1157,13 +1157,13 @@ export async function collectibleCommand(tx, player, context, wallet) {
     ].includes(command)
   ) {
     if (command === "blackmarket" && !context.isModerator)
-      fail("The rare card shop is only for Nayra's mods.");
+      fail("The rare card shop is only for 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods.");
     const rare = command === "blackmarket";
     const weekly = command === "eventshop" || command === "eventbuy";
     const event = weekly ? await tx.get("event-shop") : undefined;
     if (command === "eventshop" && ["set", "on", "off"].includes(first)) {
       if (!context.isModerator)
-        fail("Only Nayra's mods can set up the Event Shop.");
+        fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can set up the Event Shop.");
       const label = args.slice(1).join(" ");
       if (first === "set" && !/^[\p{L}\p{N}][\p{L}\p{N} -]{2,39}$/u.test(label))
         fail("Use eventshop set <event name of 3–40 characters>.");
@@ -1424,7 +1424,7 @@ export async function collectibleCommand(tx, player, context, wallet) {
   }
   if (["getcard", "removecard"].includes(command)) {
     if (!context.isModerator)
-      fail("Only Nayra's mods can grant or remove collectible cards.");
+      fail("Only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can grant or remove collectible cards.");
     const target = await wallet.target();
     const other = await wallet.account(target);
     const destination = inventory(other);
@@ -1856,7 +1856,7 @@ export async function collectibleCommand(tx, player, context, wallet) {
     return detailsText([
       `✨ *Name:* ${name}`,
       `🎖️ *Rarity:* ${rarityOf(tier)}`,
-      "🔮 *Source:* Nayra · First Edition",
+      "🔮 *Source:* 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · First Edition",
     ]);
   }
   if (["spawncard", "spawnpack", "claim", "claimpack"].includes(command)) {

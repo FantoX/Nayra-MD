@@ -1,4 +1,4 @@
-// The Solitaire file Nayra sends: one HTML page with the rules, styles and
+// The Solitaire file 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ sends: one HTML page with the rules, styles and
 // script inside it, so it plays in any browser without the internet.
 import { readFile } from "node:fs/promises";
 import { createSolitaireRules } from "../../web/solitaire/rules.js";

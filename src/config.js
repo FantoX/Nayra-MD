@@ -223,7 +223,7 @@ export function readConfig(env = process.env) {
     sqlitePath: resolve(env.SQLITE_PATH ?? "./data/nayra.sqlite"),
     databaseUrl: env.DATABASE_URL,
     mongodbUri: env.MONGODB_URI,
-    mongodbDatabase: env.MONGODB_DATABASE ?? "nayra",
+    mongodbDatabase: env.MONGODB_DATABASE ?? "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟",
     webHost: env.WEB_HOST ?? "127.0.0.1",
     webPort: integer("WEB_PORT", 3210, 1, 65535),
     panelPublicUrl,

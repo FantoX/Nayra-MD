@@ -90,7 +90,7 @@ export class Interactions {
     this.now = now;
     this.uploads = new WeakMap();
   }
-  // WhatsApp keeps uploaded media for days, so a picture Nayra holds in memory,
+  // WhatsApp keeps uploaded media for days, so a picture 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ holds in memory,
   // such as its banner, is uploaded once an hour and not for every reply.
   async upload(data, prepare) {
     const saved = this.uploads.get(data);
@@ -443,7 +443,7 @@ export class Interactions {
           );
       // Nor does it know `code` there.
       bodyText = bodyText.replace(/(?<!`)`([^`\n]+)`(?!`)/g, "$1");
-      let header = { title: "Nayra", hasMediaAttachment: false };
+      let header = { title: "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟", hasMediaAttachment: false };
       if (image || video) {
         try {
           const media = await this.upload(image ?? video, async () => {
@@ -480,7 +480,7 @@ export class Interactions {
           interactiveMessage: {
             header,
             body: { text: bodyText },
-            footer: { text: "Nayra · Tap an option" },
+            footer: { text: "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · Tap an option" },
             // Without a version, WhatsApp Web shows "This message couldn't
             // load" instead of the message.
             nativeFlowMessage: { buttons, messageVersion: 1 },

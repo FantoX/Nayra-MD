@@ -53,7 +53,7 @@ export async function stageBroadcast({
 }) {
   if (isGroup)
     throw new CommandError(
-      "Prepare group announcements in a private chat with Nayra.",
+      "Prepare group announcements in a private chat with 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟.",
     );
   const groups = [
     ...new Set(

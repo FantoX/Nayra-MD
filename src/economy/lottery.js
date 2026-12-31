@@ -162,7 +162,7 @@ export function proofText(round, prefix) {
     "🔎 *LOTTERY PROOF*",
     fair
       ? "✅ The last draw was fair."
-      : "⚠️ The saved result doesn't match the draw. Please tell Nayra's mods.",
+      : "⚠️ The saved result doesn't match the draw. Please tell 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods.",
     [
       "🔒 The secret number matches the one locked before ticket sales.",
       `🎟️ Drawing again from ${ticketCount(total)} gives ticket *#${round.ticket + 1}*, the same winner.`,
@@ -171,7 +171,7 @@ export function proofText(round, prefix) {
   );
 }
 
-// Everything needed to repeat the draw outside Nayra.
+// Everything needed to repeat the draw outside 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟.
 export function proofDetails(round) {
   return `🔎 *Lottery proof · full data*\nRound: ${round.id}\nCommitment SHA-256(seed): ${round.commitment}\n${round.settled ? `Seed: ${round.seed}\nManifest SHA-256: ${digest(manifest(round))}\nWinning ticket: ${round.ticket === null ? "none" : round.ticket + 1}\nHash seed:id:manifest:counter from counter 0; reject values ≥ floor(2^256 / tickets) × tickets; index = hash mod tickets. Entries are ordered as shown by lottery tickets full. Indexes start at 0; displayed ticket numbers start at 1.` : "The seed stays secret until tickets close. Ticket weights and the entry limit are fixed for this round."}`;
 }

@@ -114,12 +114,12 @@ export class InstagramDownloads {
       await context.sendFile({
         ...media,
         fileName: `Nayra-Instagram-${page}.${extension}`,
-        caption: `Nayra · Instagram${items.length > 1 ? ` · Item ${page}/${items.length}` : ""}\n${source}`,
+        caption: `𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · Instagram${items.length > 1 ? ` · Item ${page}/${items.length}` : ""}\n${source}`,
       });
       if (items.length > 1) {
         signal.throwIfAborted();
         await context.interactive({
-          text: `*Nayra · Instagram*\nItem ${page}/${items.length}\nBrowse this post's images and videos.`,
+          text: `*𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · Instagram*\nItem ${page}/${items.length}\nBrowse this post's images and videos.`,
           public: true,
           buttons: [
             {

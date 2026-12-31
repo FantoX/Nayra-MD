@@ -64,7 +64,7 @@ async function page(path, { title, description, body, script }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(title)} | Nayra</title>
+<title>${escape(title)} | 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟</title>
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${HOME}${path}">
 <meta property="og:title" content="${escape(title)}">
@@ -126,7 +126,7 @@ async function guide([file, path, name]) {
   // GitHub's banner, badges and index are replaced by this site's own.
   if (file === "README.md")
     text = text
-      .slice(text.indexOf("## What Nayra does"), text.indexOf("\n## Index\n"))
+      .slice(text.indexOf("## What 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ does"), text.indexOf("\n## Index\n"))
       .replaceAll("[Go to index ↓](#index)", "");
   const up = "../".repeat(path.split("/").length - 1);
   const used = new Map();
@@ -174,7 +174,7 @@ async function guide([file, path, name]) {
   ).join("\n");
   await page(path, {
     title: name,
-    description: `${name}: part of the documentation for Nayra, a self-hosted WhatsApp bot.`,
+    description: `${name}: part of the documentation for 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟, a self-hosted WhatsApp bot.`,
     body: `<div class="wrap manual">
 <aside>
 <nav aria-label="Guides"><h2>Guides</h2><ul>
@@ -215,7 +215,7 @@ const groups = order
         command.description ??
         `Send a ${command.name} reaction, and tag someone if you like`;
       const who = [
-        command.moderatorOnly && "Nayra's mods only",
+        command.moderatorOnly && "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods only",
         command.groupOnly && "Groups only",
         command.requires && "Needs setup by the host",
       ].filter(Boolean);
@@ -231,7 +231,7 @@ ${rows.join("\n")}
 await writeFile(new URL("commands.json", out), JSON.stringify(known));
 await page("commands/", {
   title: "Every command",
-  description: `All ${total} of Nayra's built-in commands, with what each one does and who can use it.`,
+  description: `All ${total} of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s built-in commands, with what each one does and who can use it.`,
   script: "commands.js",
   body: `<main id="main" class="wrap everything">
 <h1>Every command</h1>

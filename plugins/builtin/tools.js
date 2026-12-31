@@ -195,7 +195,7 @@ export default {
         type: "image",
         data,
         mimetype: "image/jpeg",
-        caption: "Nayra · local 2× upscale, capped at 4096px.",
+        caption: "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ · local 2× upscale, capped at 4096px.",
       });
     } catch (error) {
       signal.throwIfAborted();

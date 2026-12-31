@@ -1,4 +1,4 @@
-// Pictures Nayra draws itself to go with a reply: truth, dare, joke and quote
+// Pictures 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ draws itself to go with a reply: truth, dare, joke and quote
 // cards, the weather, crypto quotes, pairing scores and rows of posters. The words are always in the
 // caption too, so a card never holds anything that can only be read there.
 import { escapeXml } from "./quote-card.js";
@@ -74,7 +74,7 @@ export async function promptCard(kind, text) {
   const [chip, body, sign, big] = await Promise.all([
     words(title, { size: 30, width: 500, color: INK }),
     words(text, { size: 66, width: WIDTH - PAD * 2 - 40, height: 300 }),
-    words("NAYRA", { size: 24, width: 300, color: "#ffffff" }),
+    words("𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟", { size: 24, width: 300, color: "#ffffff" }),
     words(mark, { size: 620, width: 700, color: "#ffffff" }),
   ]);
   const sharp = await load();
@@ -314,7 +314,7 @@ export async function coinCard({ name, price, change, logo }) {
 const HEART =
   "M0 34 C-14 20 -40 4 -40 -18 C-40 -34 -28 -44 -16 -44 C-8 -44 -2 -38 0 -32 C2 -38 8 -44 16 -44 C28 -44 40 -34 40 -18 C40 4 14 20 0 34 Z";
 
-// Two members side by side with their score. Someone whose photo Nayra can't
+// Two members side by side with their score. Someone whose photo 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ can't
 // see gets a plain silhouette.
 export async function pairCard({ photos, score, title, love }) {
   const sharp = await load();

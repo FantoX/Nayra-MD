@@ -41,7 +41,7 @@ export async function firstFrame(video, signal) {
   return (await job).stdout;
 }
 
-// Clips Nayra sends often stay in memory, so their preview is made once.
+// Clips 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ sends often stay in memory, so their preview is made once.
 const previews = new WeakMap();
 
 export async function withVideoThumbnail(content, signal) {

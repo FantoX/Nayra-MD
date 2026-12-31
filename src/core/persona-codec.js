@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 
-// Nayra's system prompt is kept in the repository in obfuscated form, so it
+// 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s system prompt is kept in the repository in obfuscated form, so it
 // can't be read or casually edited in a fork. It is compressed, mixed with a
 // keystream derived from a per-encoding salt, reversed and checked by a
 // digest: an edited blob fails the check and is ignored. This is

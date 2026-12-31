@@ -713,7 +713,7 @@ _Looking for the dating story? It's now ${prefix}dating._`,
       case "password": {
         if (isGroup)
           return reply(
-            `Passwords are only generated in private chats, so other members can't see them. Message Nayra directly with ${prefix}password.`,
+            `Passwords are only generated in private chats, so other members can't see them. Message 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ directly with ${prefix}password.`,
           );
         const length = args[0] ? Number(args[0]) : 16;
         if (!Number.isInteger(length) || length < 8 || length > 128)

@@ -420,7 +420,7 @@ export default {
       name: "referral",
       description: "Invite a player with a code and earn NCR together",
     },
-    { name: "report", description: "Save a report for Nayra's mods" },
+    { name: "report", description: "Save a report for 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods" },
     {
       name: "reports",
       moderatorOnly: true,

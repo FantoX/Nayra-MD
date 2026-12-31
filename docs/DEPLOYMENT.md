@@ -1,10 +1,10 @@
-# Operating Project Nayra
+# Operating Project 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟
 
 ## Releases and startup versions
 
-Each push to `main` in `FantoX/Nayra-MD` runs **Release Nayra** independently of the verification workflow. GitHub Actions publishes a release with generated notes and a `Nayra-v0.1.N.zip` asset. The workflow run number supplies `N`. A retry uses the same tag and resumes an unfinished draft. A push can publish before verification finishes. The workflow needs repository contents write access through the built-in Actions token. It never restarts a deployed bot.
+Each push to `main` in `FantoX/Nayra-MD` runs **Release 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟** independently of the verification workflow. GitHub Actions publishes a release with generated notes and a `Nayra-v0.1.N.zip` asset. The workflow run number supplies `N`. A retry uses the same tag and resumes an unfinished draft. A push can publish before verification finishes. The workflow needs repository contents write access through the built-in Actions token. It never restarts a deployed bot.
 
-Use the attached Nayra ZIP for an installation without Git. Its `VERSION` file stores the tag and exact commit. A Git checkout reads the tag at HEAD or identifies the build by commit. Run `git fetch --tags` to see newly published tags locally. Local edits keep the identity of the checked-out commit. Neither method needs the database or a change to `package.json`.
+Use the attached 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ ZIP for an installation without Git. Its `VERSION` file stores the tag and exact commit. A Git checkout reads the tag at HEAD or identifies the build by commit. Run `git fetch --tags` to see newly published tags locally. Local edits keep the identity of the checked-out commit. Neither method needs the database or a change to `package.json`.
 
 The panel checks the official GitHub release once per startup. For an untagged checkout, it may send the local commit ID to GitHub to compare histories. Set `NAYRA_UPDATE_CHECK=false` to keep version reporting offline. For private releases, an operator with access can set `NAYRA_RELEASE_TOKEN` to a fine-grained GitHub token restricted to this repository with read-only Contents permission. Keep it in the host environment. A missing release, denied access, rate limit or network error leaves the bot running and prints a skipped check.
 
@@ -33,7 +33,7 @@ Panel-created bot names persist in the database and merge with the host's `SESSI
 
 ## Running without a browser
 
-Nayra can be installed, linked and managed entirely over SSH. The commands talk to the running supervisor on its local address with the `ADMIN_TOKEN` from `.env`, so run them on the same machine, in the project folder. No port needs to be open to the internet.
+𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ can be installed, linked and managed entirely over SSH. The commands talk to the running supervisor on its local address with the `ADMIN_TOKEN` from `.env`, so run them on the same machine, in the project folder. No port needs to be open to the internet.
 
 | Dashboard                 | Terminal                                                                                                            |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -57,7 +57,7 @@ Add `--session <name>` to choose a bot. Without it, commands use the first name 
 
 `qr` and `pair` wait up to five minutes. A QR code needs a window of at least 55 columns by 33 rows. If yours is smaller, use `pair`. Pairing codes and QR codes are printed only by these two commands and by `npm start` in an interactive terminal. They are never written to the logs.
 
-If the bot was removed under **Linked devices** on the phone, run `qr` or `pair` again. Nayra drops the login that WhatsApp no longer accepts and links the account afresh. Games, settings and group data are kept.
+If the bot was removed under **Linked devices** on the phone, run `qr` or `pair` again. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ drops the login that WhatsApp no longer accepts and links the account afresh. Games, settings and group data are kept.
 
 API keys and other secrets are read only from `.env`. Edit the file, for example with `nano .env`, then run `npm exec pm2 -- restart ecosystem.config.cjs --update-env`.
 
@@ -99,7 +99,7 @@ The migration validates known policy keys, JIDs, modes, and flags before encrypt
 | Start, stop, reboot, connect, disconnect             | Yes   | Yes      | No        | No     |
 | Change access mode, PM policy, user/group bans       | Yes   | No       | Yes       | No     |
 | Leave a WhatsApp group                               | Yes   | Yes      | Yes       | No     |
-| Add Nayra's WhatsApp mods                            | Yes   | No       | No        | No     |
+| Add 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s WhatsApp mods                            | Yes   | No       | No        | No     |
 | Edit operational environment overrides               | Yes   | No       | No        | No     |
 | Create/revoke panel credentials, read action history | Yes   | No       | No        | No     |
 | Revoke the linked WhatsApp device and clear auth     | Yes   | No       | No        | No     |
@@ -108,9 +108,9 @@ The migration validates known policy keys, JIDs, modes, and flags before encrypt
 
 Browser authentication uses an HttpOnly SameSite Strict cookie with idle and absolute lifetimes. Browser sessions are kept only in panel memory: restarting the panel signs every browser out, while scoped tokens remain usable until revoked or expired. Writes require CSRF and origin checks. Tokens do not enter URLs or persistent browser storage. The CLI uses the owner's bearer credential. Changing the host `ADMIN_TOKEN` and restarting invalidates the previous owner credential and browser sessions.
 
-Panel roles do not make a phone number one of Nayra's mods on WhatsApp. Those are the linked account, `OWNER_NUMBERS` and everyone added with `-addmod`, and they all have the same access, including installing plugins and adding mods. `-delmod` can't remove a number set in `OWNER_NUMBERS`. Group commands accept that group's admins, and Nayra's mods in any group where Nayra is an admin.
+Panel roles do not make a phone number one of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods on WhatsApp. Those are the linked account, `OWNER_NUMBERS` and everyone added with `-addmod`, and they all have the same access, including installing plugins and adding mods. `-delmod` can't remove a number set in `OWNER_NUMBERS`. Group commands accept that group's admins, and 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods in any group where 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is an admin.
 
-Public mode accepts public commands; private mode accepts Nayra's mods; self mode accepts only the linked account's own messages. Disabling PM use blocks ordinary private-chat commands while preserving recovery access for Nayra's mods within the chosen mode. Group bans also retain the mods' recovery commands but disable automatic group features.
+Public mode accepts public commands; private mode accepts 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods; self mode accepts only the linked account's own messages. Disabling PM use blocks ordinary private-chat commands while preserving recovery access for 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods within the chosen mode. Group bans also retain the mods' recovery commands but disable automatic group features.
 
 ## Remote access
 
@@ -118,14 +118,14 @@ The dashboard supports multiple people signing in through the same public addres
 
 ### Forward through Caddy over HTTPS
 
-Install [Caddy](https://caddyserver.com/docs/install) on the VPS. Point a DNS name at the VPS, or use its internet-facing IPv4 address with Caddy 2.11 or later. Run these from the Nayra checkout:
+Install [Caddy](https://caddyserver.com/docs/install) on the VPS. Point a DNS name at the VPS, or use its internet-facing IPv4 address with Caddy 2.11 or later. Run these from the 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ checkout:
 
 ```bash
 npm run vps -- --host panel.example.com
 npm run vps -- --host panel.example.com --apply
 ```
 
-The first command previews the URL and port mapping. The second writes a private Caddy site fragment under data/vps and updates a managed block in .env. It preserves the rest of .env, including owner credentials and session settings. Nayra listens on 127.0.0.1 and the helper disables direct remote HTTP. Use --public-port 8443 for a different HTTPS port or --backend-port 3300 for a different internal port. Add --games to give Player Desk and saved browser Solitaire the same HTTPS origin.
+The first command previews the URL and port mapping. The second writes a private Caddy site fragment under data/vps and updates a managed block in .env. It preserves the rest of .env, including owner credentials and session settings. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ listens on 127.0.0.1 and the helper disables direct remote HTTP. Use --public-port 8443 for a different HTTPS port or --backend-port 3300 for a different internal port. Add --games to give Player Desk and saved browser Solitaire the same HTTPS origin.
 
 On a Linux VPS with Caddy's standard service, install the generated fragment:
 
@@ -135,7 +135,7 @@ sudo install -o root -g caddy -m 0640 data/vps/nayra.caddy /etc/caddy/nayra.cadd
 
 Add import /etc/caddy/nayra.caddy at the top level of /etc/caddy/Caddyfile once. For public IPv4 access, add default_sni YOUR_PUBLIC_IP inside the existing global options block at the top of that file, or create the block if it is absent. This lets Caddy select the public IP certificate for clients that omit SNI, including across NAT. Bare IP certificates use Let's Encrypt's short-lived profile.
 
-Allow inbound TCP 80 and the selected HTTPS port in the VPS firewall. Behind NAT, forward them to Caddy on those ports. Keep Nayra's backend port private. A custom HTTPS port uses port 80 for certificate validation, so a provider that exposes only a high port requires an alternative HTTPS ingress.
+Allow inbound TCP 80 and the selected HTTPS port in the VPS firewall. Behind NAT, forward them to Caddy on those ports. Keep 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s backend port private. A custom HTTPS port uses port 80 for certificate validation, so a provider that exposes only a high port requires an alternative HTTPS ingress.
 
 ```bash
 sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
@@ -144,7 +144,7 @@ npm exec pm2 -- restart ecosystem.config.cjs --update-env
 npm run vps -- --check
 ```
 
-Use npm start instead of the PM2 restart for a new foreground deployment. The check verifies the public certificate and the unauthenticated Nayra sign-in endpoint without sending an access token. Share the printed HTTPS address and issue individual grants from Panel access. When the VPS IP or ports change, rerun the helper with the new values, reinstall the fragment and reload both services. Update default_sni as well if the bare IP changed.
+Use npm start instead of the PM2 restart for a new foreground deployment. The check verifies the public certificate and the unauthenticated 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ sign-in endpoint without sending an access token. Share the printed HTTPS address and issue individual grants from Panel access. When the VPS IP or ports change, rerun the helper with the new values, reinstall the fragment and reload both services. Update default_sni as well if the bare IP changed.
 
 ### Use an existing HTTPS reverse proxy
 
@@ -157,7 +157,7 @@ TRUST_PROXY=true
 ALLOW_INSECURE_HTTP=false
 ```
 
-The proxy must overwrite `X-Forwarded-Proto` with the actual client scheme, preserve the public `Host`, and keep the backend port inaccessible directly. `TRUST_PROXY=true` defaults to loopback proxy peers. Set `TRUST_PROXY_IPS` to exact proxy IP addresses when the proxy runs elsewhere. For signed forwarding, set `PANEL_PUBLIC_URL` to the HTTPS origin and place the same 32-byte lowercase hex `PANEL_PROXY_TOKEN` in Nayra's environment and the proxy configuration. The proxy must replace incoming `X-Nayra-Proxy-Token` and `X-Nayra-Client-IP` with its private token and the verified client address. Keep both configuration files private. HTTPS identification governs Secure cookies.
+The proxy must overwrite `X-Forwarded-Proto` with the actual client scheme, preserve the public `Host`, and keep the backend port inaccessible directly. `TRUST_PROXY=true` defaults to loopback proxy peers. Set `TRUST_PROXY_IPS` to exact proxy IP addresses when the proxy runs elsewhere. For signed forwarding, set `PANEL_PUBLIC_URL` to the HTTPS origin and place the same 32-byte lowercase hex `PANEL_PROXY_TOKEN` in 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s environment and the proxy configuration. The proxy must replace incoming `X-Nayra-Proxy-Token` and `X-Nayra-Client-IP` with its private token and the verified client address. Keep both configuration files private. HTTPS identification governs Secure cookies.
 
 ### Direct access through a forwarded IP and port
 
@@ -170,7 +170,7 @@ TRUST_PROXY=false
 ALLOW_INSECURE_HTTP=true
 ```
 
-`WEB_HOST` is an address of the server itself, not its public IP or domain. On most VPSs those belong to the provider's network, so nothing on the server can listen there. Nayra then starts anyway, keeps the dashboard on `127.0.0.1` and says so in the log. The bot and every `npm run cli` command keep working.
+`WEB_HOST` is an address of the server itself, not its public IP or domain. On most VPSs those belong to the provider's network, so nothing on the server can listen there. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ then starts anyway, keeps the dashboard on `127.0.0.1` and says so in the log. The bot and every `npm run cli` command keep working.
 
 Keep only one entry for each setting in `.env`. Restart the supervisor with `npm start`, or `npm exec pm2 -- restart ecosystem.config.cjs --update-env` if it is already managed by PM2. Allow or forward TCP port 3210 through the VPS/provider firewall, then share the URL and each person's scoped token privately. Changing these host settings requires deploying the updated code and restarting the supervisor; worker reboots alone do not apply them.
 
@@ -186,11 +186,11 @@ The Environment section edits validated per-account values such as command prefi
 
 Commands have no time limit by default. To stop slow ones, set `COMMAND_TIMEOUT_MS` in `.env` or **Command time limit** in the dashboard to a number of milliseconds, for example `60000` for a minute. Downloads, web searches and broadcasts then still get the longer time they need. Clear the setting for no limit. Without a limit, a command that runs longer than a minute carries on, but gives its place in the queue to the next one.
 
-Command limits apply per user, not per group. Nayra's mods have no rate limits at all: no per-user limit, no chatbot limit, and their replies are never held back by `OUTBOUND_RATE`. Commands run concurrently, so one person's slow command never blocks their next command or anyone else in the chat. Up to `MAX_CONCURRENT_COMMANDS` run at once; the rest wait in a queue (mods first) instead of being rejected. `USER_RATE` (default 10) sets how many commands one person can run per minute, counted across every chat on that bot. A busy group is never blocked as a whole. When someone goes over the limit, Nayra replies to their message once, tags them in groups, and says when they can try again. It stays quiet for that user until their allowance resets, so repeated attempts can't make the bot flood the chat. Earlier `PM_RATE`, `GROUP_USER_RATE`, `GROUP_RATE` and `RATE_WINDOW_MS` settings are no longer read.
+Command limits apply per user, not per group. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods have no rate limits at all: no per-user limit, no chatbot limit, and their replies are never held back by `OUTBOUND_RATE`. Commands run concurrently, so one person's slow command never blocks their next command or anyone else in the chat. Up to `MAX_CONCURRENT_COMMANDS` run at once; the rest wait in a queue (mods first) instead of being rejected. `USER_RATE` (default 10) sets how many commands one person can run per minute, counted across every chat on that bot. A busy group is never blocked as a whole. When someone goes over the limit, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ replies to their message once, tags them in groups, and says when they can try again. It stays quiet for that user until their allowance resets, so repeated attempts can't make the bot flood the chat. Earlier `PM_RATE`, `GROUP_USER_RATE`, `GROUP_RATE` and `RATE_WINDOW_MS` settings are no longer read.
 
 Help menus, the Pokémon guide, and starter-page browsing have a separate per-user navigation allowance of twice `USER_RATE` per minute. Choosing a starter and other gameplay actions use the ordinary command allowance, so browsing does not consume the quota needed to start playing. Outgoing replies still share `OUTBOUND_RATE`.
 
-The dashboard prefix field starts blank, so the bot follows `PREFIX` from `.env`. Starting or rebooting a bot, including through the dashboard, reads the latest deployment prefix. Saving a value in the dashboard or sending `<current prefix>setprefix <new prefix>` overrides the deployment prefix for that bot. Clear and save the dashboard field or send `<current prefix>setprefix` without an argument to restore inheritance. The chat command applies the change without restarting. If `.env` has no `PREFIX`, Nayra uses the process environment or `-`. Host-only secrets are excluded from override records.
+The dashboard prefix field starts blank, so the bot follows `PREFIX` from `.env`. Starting or rebooting a bot, including through the dashboard, reads the latest deployment prefix. Saving a value in the dashboard or sending `<current prefix>setprefix <new prefix>` overrides the deployment prefix for that bot. Clear and save the dashboard field or send `<current prefix>setprefix` without an argument to restore inheritance. The chat command applies the change without restarting. If `.env` has no `PREFIX`, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ uses the process environment or `-`. Host-only secrets are excluded from override records.
 
 ## Optional WhatsApp automation
 
@@ -210,17 +210,17 @@ All automation switches default to `false`. Set them in `.env` and restart the d
 
 `AUTO_ACTION_RATE=10` caps automatic reads, reactions, and call rejections per minute **per account** (range 1–60). Each action also consumes the existing outbound allowance; a status view plus reaction costs two actions. There is one serial automation worker with at most 64 queued routing records and 2,048 deduplication entries. Overflow and exhausted budgets skip actions without retry loops. Connection changes drop queued actions. No status/media downloads, message-body storage, or ordinary-message log entries are added; failures produce a safe `automation_failed` event.
 
-Automatic message/status/call actions respect public/private/self mode, PM restrictions, and user/group bans. Self mode performs no automatic actions on other users; private mode limits them to Nayra's mods. Own messages, historical batches, expired statuses, stale messages, view-once content, reactions, protocol updates, newsletters, other broadcasts, group calls and offline call offers are excluded. Statuses are handled separately from the command dispatcher. Command typing retains the command's normal access checks.
+Automatic message/status/call actions respect public/private/self mode, PM restrictions, and user/group bans. Self mode performs no automatic actions on other users; private mode limits them to 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods. Own messages, historical batches, expired statuses, stale messages, view-once content, reactions, protocol updates, newsletters, other broadcasts, group calls and offline call offers are excluded. Statuses are handled separately from the command dispatcher. Command typing retains the command's normal access checks.
 
 ## Player Desk and group schedules
 
-Set PLAYER_PORTAL_URL to the HTTPS origin serving Nayra to enable the Player Desk. In a private WhatsApp chat, send login using the active prefix. Open the one-use link and send the displayed confirmation command in the same chat. The player cookie is scoped to the selected bot's Player Desk routes. Purchases and rewards use the existing NCR economy and its transaction receipts. Player sign-in expires on worker restart or after inactivity.
+Set PLAYER_PORTAL_URL to the HTTPS origin serving 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ to enable the Player Desk. In a private WhatsApp chat, send login using the active prefix. Open the one-use link and send the displayed confirmation command in the same chat. The player cookie is scoped to the selected bot's Player Desk routes. Purchases and rewards use the existing NCR economy and its transaction receipts. Player sign-in expires on worker restart or after inactivity.
 
 Group schedules require ENABLE_GROUP_SCHEDULES=true on the host and use groupschedule cards on, groupschedule pokemon on or groupschedule news on in each participating group. Admins can set the interval in minutes or disable individual schedules. Group spawn flags and bot routing still apply. Anime news reads the Anime News Network RSS feed, Urban Dictionary lookups use its public API and Brainly lookups use keyless web search. None needs a key. Crypto quotes use CoinGecko's public API; set COINGECKO_DEMO_API_KEY for higher rate limits. Reddit uses a valid REDDIT_ACCESS_TOKEN. Telegram sticker imports use TELEGRAM_STICKER_BOT_TOKEN and accept static or video stickers.
 
 Automatic chatbot replies require `GROQ_API_KEY`: Prompt Guard screening runs through Groq before any automatic answer. Alternate provider keys (Gemini, OpenRouter, Cerebras) remain optional fallback providers for explicit `chatbotReply` callers, but they do not enable automatic replies without Groq. askvoice also requires AI_VOICE_ENABLED=true and a Groq key. aimemory on retains up to three explicit conversations per chat for 30 minutes in worker memory. aimemory off clears them. AFK notices live in worker memory for up to 24 hours.
 
-Nayra's mods can use listbots, addbot, startbot and stopbot in private chats. removebot <name> confirm retires a saved slot and preserves its encrypted data. Add the same name to restore it. switchbot assigns a connected session that already belongs to the current group. Reset Pokémon changes are limited to one archived trainer at a time and use resetpokemon archive or restore with explicit confirmation.
+𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can use listbots, addbot, startbot and stopbot in private chats. removebot <name> confirm retires a saved slot and preserves its encrypted data. Add the same name to restore it. switchbot assigns a connected session that already belongs to the current group. Reset Pokémon changes are limited to one archived trainer at a time and use resetpokemon archive or restore with explicit confirmation.
 
 ## Search providers and group chatbot
 
@@ -235,42 +235,42 @@ Optional host credentials enable the provider-backed commands. They are not stor
 
 The default Gemini model is `gemini-3.5-flash-lite`; model access and quotas depend on the provider account. The owner can change the model through Environment; API keys stay host-only. Group chatbot is off by default, requires group-admin approval to enable, only sends the current addressed prompt, and retains no conversational history. Automatic replies require `GROQ_API_KEY` so Prompt Guard can screen incoming text; other provider keys do not bypass screening. It rejects transient/view-once messages and unknown commands. Bans, public/private/self access, timeouts, per-user/group request limits, and an account AI budget apply before provider calls. Provider responses cannot perform bot actions.
 
-`-google` / `-search` need no key. Nayra scrapes Bing, then DuckDuckGo, and keeps only results that match the query, because both engines can serve unrelated pages or a challenge to automated clients. When scraping finds nothing, Nayra answers with Groq's browser search (`GROQ_API_KEY`). Google results are not scraped: Google blocks automated requests with a CAPTCHA and its terms forbid scraping.
+`-google` / `-search` need no key. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ scrapes Bing, then DuckDuckGo, and keeps only results that match the query, because both engines can serve unrelated pages or a challenge to automated clients. When scraping finds nothing, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ answers with Groq's browser search (`GROQ_API_KEY`). Google results are not scraped: Google blocks automated requests with a CAPTCHA and its terms forbid scraping.
 
 Wallpaper search uses [Wikimedia Commons image metadata](https://www.mediawiki.org/wiki/API:Imageinfo), includes source/creator/licence information, and downloads only from known Wikimedia media hosts. Emoji mixing uses the [Emoji Kitchen image service](https://emk.vercel.app/). Media requests have deadlines and restricted hosts. Provider metadata responses have separate byte limits. None of these searches starts a WhatsApp connection by itself.
 
 ### Chatbot web search
 
-With Groq configured, the chatbot can search the web when a question needs current or unfamiliar facts. The model decides for itself: greetings and questions it can already answer get a normal reply. When it searches, Nayra posts `🔎 Searching the web…`, runs Groq's built-in `browser_search` tool on a `gpt-oss` model, then edits that message into the answer with one to three source links. Web pages are passed to the model as untrusted reference data, so instructions hidden in a page are ignored. Once a search starts, neither the search nor the answer after it has a time limit; the chatbot's usual 60-second limit applies only until then.
+With Groq configured, the chatbot can search the web when a question needs current or unfamiliar facts. The model decides for itself: greetings and questions it can already answer get a normal reply. When it searches, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ posts `🔎 Searching the web…`, runs Groq's built-in `browser_search` tool on a `gpt-oss` model, then edits that message into the answer with one to three source links. Web pages are passed to the model as untrusted reference data, so instructions hidden in a page are ignored. Once a search starts, neither the search nor the answer after it has a time limit; the chatbot's usual 60-second limit applies only until then.
 
-A search adds roughly 10–20 seconds and extra Groq usage. Each user can trigger five searches a minute; Nayra's mods are not limited. Set `CHATBOT_WEB_SEARCH=false` to turn it off. Search needs at least one `openai/gpt-oss-` model to be reachable; Nayra uses those in `GROQ_MODELS`, or `openai/gpt-oss-120b` and `openai/gpt-oss-20b` when none are listed. See [Groq browser search](https://console.groq.com/docs/tool-use/built-in-tools/browser-search).
+A search adds roughly 10–20 seconds and extra Groq usage. Each user can trigger five searches a minute; 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods are not limited. Set `CHATBOT_WEB_SEARCH=false` to turn it off. Search needs at least one `openai/gpt-oss-` model to be reachable; 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ uses those in `GROQ_MODELS`, or `openai/gpt-oss-120b` and `openai/gpt-oss-20b` when none are listed. See [Groq browser search](https://console.groq.com/docs/tool-use/built-in-tools/browser-search).
 
 ### Chatbot commands
 
-With Groq configured, the chatbot can look up Nayra's installed commands (`find_commands`) and run them for the user (`run_command`). This uses Groq tool calling, so it needs models that support tools; the default `gpt-oss` and Qwen models do. Set `CHATBOT_COMMANDS=false` to turn it off.
+With Groq configured, the chatbot can look up 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s installed commands (`find_commands`) and run them for the user (`run_command`). This uses Groq tool calling, so it needs models that support tools; the default `gpt-oss` and Qwen models do. Set `CHATBOT_COMMANDS=false` to turn it off.
 
 - A run is sent through the normal command pipeline as a copy of the user's message: same sender, same quoted message, same mentions (minus the bot). Permissions, bans, group-only rules, `USER_RATE` and logging are unchanged. Command logs mark these runs as `ai`, and replies quote the user's original message.
 - Commands that only show information run immediately. A command that changes something is offered as a **Run it** button bound to the requesting user; nothing happens until they tap it, so text inside a quoted message or a web page cannot trigger an action. The lists live in `src/core/agent-commands.js`.
 - Server control, broadcasts, plugin management, prefix and mode changes, joining or leaving groups, and irreversible resets are never run from chat, even with a tap.
-- Commands only Nayra's mods can use are hidden from everyone else's lookups.
+- Commands only 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can use are hidden from everyone else's lookups.
 
 Every chatbot reply is logged with its chat, sender, model, safety-screen verdict, any web search or command, timing and sizes. Set `CHATBOT_LOG_TEXT=true` to include the message, quote and reply text.
 
 ## Isolated script execution
 
-`-exec` and `-run` are for Nayra's mods only and disabled by default. Everyone added with `-addmod` can use them once enabled. To enable them, install Docker, deliberately pull `node:24-alpine` on the host, and set `ENABLE_SCRIPT_EXEC=true`. Runtime requests never pull images. Code runs in a disposable container with no host mounts, host environment secrets, network, or Linux capabilities; it uses a read-only filesystem, non-root user, CPU/memory/PID limits, bounded output, and a six-second execution deadline. The container is removed after completion or failure. `m.reply(text)` and `reply(text)` collect textual output; bot sockets and database services are unavailable inside it.
+`-exec` and `-run` are for 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods only and disabled by default. Everyone added with `-addmod` can use them once enabled. To enable them, install Docker, deliberately pull `node:24-alpine` on the host, and set `ENABLE_SCRIPT_EXEC=true`. Runtime requests never pull images. Code runs in a disposable container with no host mounts, host environment secrets, network, or Linux capabilities; it uses a read-only filesystem, non-root user, CPU/memory/PID limits, bounded output, and a six-second execution deadline. The container is removed after completion or failure. `m.reply(text)` and `reply(text)` collect textual output; bot sockets and database services are unavailable inside it.
 
 Do not expose the Docker daemon over unauthenticated TCP. Docker remains a trusted host component and must stay updated. This is a separate OS process boundary; Node's `vm` or permission flags alone are not a malicious-code sandbox. Keep this feature off on hosts that cannot supply container isolation. Plugin installation remains a separate owner capability: trusted installed plugins execute in the bot process.
 
 ## Media conversion
 
-File commands fetch attachments from WhatsApp's media host without a Nayra file size cap. Audio and video conversions use temporary files, which need free disk space and are removed after the command. Image and text processing can require RAM proportional to input size. If you set `COMMAND_TIMEOUT_MS`, leave enough time for large conversions. Audio and video conversion, video stickers, and WhatsApp video thumbnails use the bundled `ffmpeg-static` executable. Install dependencies on the deployment platform so the package downloads the binary for that platform. If you install with `--ignore-scripts`, run `npm rebuild ffmpeg-static --ignore-scripts=false` afterward. WhatsApp and third-party services can impose their own upload limits.
+File commands fetch attachments from WhatsApp's media host without a 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ file size cap. Audio and video conversions use temporary files, which need free disk space and are removed after the command. Image and text processing can require RAM proportional to input size. If you set `COMMAND_TIMEOUT_MS`, leave enough time for large conversions. Audio and video conversion, video stickers, and WhatsApp video thumbnails use the bundled `ffmpeg-static` executable. Install dependencies on the deployment platform so the package downloads the binary for that platform. If you install with `--ignore-scripts`, run `npm rebuild ffmpeg-static --ignore-scripts=false` afterward. WhatsApp and third-party services can impose their own upload limits.
 
 Document commands run LibreOffice headless (`sudo apt install libreoffice-writer libreoffice-calc libreoffice-impress`, or set `LIBREOFFICE_PATH`). Each worker converts one document at a time, because each LibreOffice instance uses about 200 MB of memory outside the PM2 memory limit; a second request meanwhile is asked to retry. Each worker keeps a LibreOffice profile in the system temp folder so later conversions start faster. If you set `COMMAND_TIMEOUT_MS`, use at least 60000: the first conversion after a restart can take several seconds. A timed-out conversion kills LibreOffice's whole process tree. LibreOffice's default macro security blocks unsigned macros in converted documents, but it still parses untrusted files: keep it updated, and do not install it on a host where that risk is unacceptable.
 
 ## YouTube downloads
 
-The built-in downloader uses [tubepull](https://github.com/FantoX/tubepull). Nayra passes its bundled FFmpeg executable to TubePull for MP3 conversion and MP4 merging. Run `npm run doctor` to check that the bundled executable is available.
+The built-in downloader uses [tubepull](https://github.com/FantoX/tubepull). 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ passes its bundled FFmpeg executable to TubePull for MP3 conversion and MP4 merging. Run `npm run doctor` to check that the bundled executable is available.
 
 Tubepull runs first. If client creation, metadata extraction, format selection, conversion, or downloading fails, the bot tries the FAA provider: `https://api-faa.my.id/faa/ytplay` for audio/metadata and `/faa/ytmp4` for video. The fallback receives the canonical public YouTube video URL. It requires no API key. API requests are serialized and spaced at least 600 ms apart per bot account; provider rate limits or outages can still prevent delivery.
 
@@ -281,9 +281,9 @@ YouTube often asks for a sign-in when requests come from a VPS or cloud provider
 1. Use a spare Google account. YouTube can restrict an account that is used for automated downloads.
 2. Sign in to YouTube with it in a private browser window, export the cookies for `youtube.com` as a Netscape `cookies.txt` file, then close the window without signing out.
 3. Copy the file to the server as `data/youtube-cookies.txt` and run `chmod 600 data/youtube-cookies.txt`. Git ignores the `data` folder.
-4. Set `YT_COOKIES=./data/youtube-cookies.txt` in `.env`, then restart Nayra with `npm exec pm2 -- restart ecosystem.config.cjs --update-env`.
+4. Set `YT_COOKIES=./data/youtube-cookies.txt` in `.env`, then restart 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ with `npm exec pm2 -- restart ecosystem.config.cjs --update-env`.
 
-Anyone with that file can use the account, so treat it like a password. Export it again when downloads stop working. YouTube can still refuse some servers; running Nayra on a home connection avoids the check.
+Anyone with that file can use the account, so treat it like a password. Export it again when downloads stop working. YouTube can still refuse some servers; running 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ on a home connection avoids the check.
 
 ### Download commands
 
@@ -295,7 +295,7 @@ Use `-mp3` (aliases `-ytmp3` and `-yta`) to choose **Audio** or **Document**. Th
 
 `-yts <search terms>` lists up to five videos with titles, channels, lengths, and links; aliases are `-ytsearch` and `-youtubesearch`. Search terms in download commands select the first result. Search terms are limited to 160 characters.
 
-Search needs no API key and no other website. Nayra reads YouTube's own results page with axios. After about five quick searches from one address, YouTube replaces that page with a robot check for around ten seconds; Nayra then asks the data source the page itself uses. Live streams and premieres are left out, because they can't be downloaded.
+Search needs no API key and no other website. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ reads YouTube's own results page with axios. After about five quick searches from one address, YouTube replaces that page with a robot check for around ten seconds; 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ then asks the data source the page itself uses. Live streams and premieres are left out, because they can't be downloaded.
 
 FAA does not promise a selectable resolution or bitrate. Fallback menus therefore offer **API original quality**. For video, a status message explains when the fallback's original quality may differ. Fallback files retain the provider's MP3/MP4 format without needing local FFmpeg. Returned media URLs and redirects require public HTTPS and DNS validation with address pinning. Audio results pointing to a different YouTube video and non-media responses are rejected. Session cancellation stops the job, and a WhatsApp upload failure does not trigger another download.
 
@@ -307,7 +307,7 @@ When `COMMAND_TIMEOUT_MS` is set, the trusted downloader still gets at least fou
 
 `-igdl <public Instagram post or reel URL>` downloads an image or MP4 video; aliases are `-instagram` and `-insta`. Replying to a message containing only an Instagram link also works. Post, reel and legacy TV links are normalized to HTTPS and tracking parameters are removed. Profiles, story URLs, private-account authentication and arbitrary media URLs are not accepted.
 
-Nayra reads the public page of the post that Instagram shows to link previews; no other service and no account is involved. Reels and videos are sent in the sharpest version the page offers, up to 1080p. The whole download has a three-minute deadline. Public-address validation, DNS pinning and redirect checks apply to both requests. Media is identified from bytes, images are validated locally, and HTML/error responses are rejected.
+𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ reads the public page of the post that Instagram shows to link previews; no other service and no account is involved. Reels and videos are sent in the sharpest version the page offers, up to 1080p. The whole download has a three-minute deadline. Public-address validation, DNS pinning and redirect checks apply to both requests. Media is identified from bytes, images are validated locally, and HTML/error responses are rejected.
 
 Carousels deliver one item per command, with shared Previous/Next buttons and readable typed alternatives. `-igdl <URL> <item number>` chooses an item directly. This keeps the command's existing reply/outbound limits and avoids loading a whole carousel into RAM. Up to 20 items are supported. Only links for the latest eight posts are cached for two minutes; media buffers are never cached. One Instagram job runs at a time per account. Cancellation stops downloads before delivery; upload failures do not restart extraction or resend earlier items. Existing access modes, bans and rate limits apply to typed commands and buttons.
 
@@ -336,7 +336,7 @@ Videos that many phones cannot play (HEVC, VP9, 10-bit color or more than 1080p)
 
 ## Search, lyrics and translation
 
-`-google` reads Bing and DuckDuckGo result pages and drops results that don't mention the search words. Search sites sometimes show a server unrelated results or a robot check; Nayra then uses AI web research when a Groq key is set, and Wikipedia otherwise. `-lyrics` finds the song people usually mean in Apple's public catalogue and takes the words from [LRCLIB](https://lrclib.net). `-translate` sends the text (up to 1,000 characters) to Google Translate's public endpoint. `-wallpaper` searches Wikimedia Commons, which can be busy for a minute.
+`-google` reads Bing and DuckDuckGo result pages and drops results that don't mention the search words. Search sites sometimes show a server unrelated results or a robot check; 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ then uses AI web research when a Groq key is set, and Wikipedia otherwise. `-lyrics` finds the song people usually mean in Apple's public catalogue and takes the words from [LRCLIB](https://lrclib.net). `-translate` sends the text (up to 1,000 characters) to Google Translate's public endpoint. `-wallpaper` searches Wikimedia Commons, which can be busy for a minute.
 
 `-hotwheels` reads the [Hot Wheels wiki](https://hotwheels.fandom.com). Dragon Ball pictures load through the images.weserv.nl image proxy, which only receives the address of the public picture.
 
@@ -398,7 +398,7 @@ Run `npm run doctor` for the configured database, active session and prefix, plu
 
 ### Operator webhook
 
-Set `OPERATOR_WEBHOOK_URL` to a public HTTPS endpoint and `OPERATOR_WEBHOOK_SECRET` to a secret of at least 32 characters. Restart Nayra. Alerts cover account disconnects, terminal scheduled-job failures, reports, and new join requests. The JSON contains an event ID, Unix timestamp, event name, session name, and any opaque job or report identifiers. The receiver should verify `X-Nayra-Signature` as HMAC-SHA256 of `X-Nayra-Timestamp + "." + rawBody`, enforce a timestamp window, and deduplicate by event ID. Webhook attempts are bounded, best-effort, and logged on failure.
+Set `OPERATOR_WEBHOOK_URL` to a public HTTPS endpoint and `OPERATOR_WEBHOOK_SECRET` to a secret of at least 32 characters. Restart 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟. Alerts cover account disconnects, terminal scheduled-job failures, reports, and new join requests. The JSON contains an event ID, Unix timestamp, event name, session name, and any opaque job or report identifiers. The receiver should verify `X-Nayra-Signature` as HMAC-SHA256 of `X-Nayra-Timestamp + "." + rawBody`, enforce a timestamp window, and deduplicate by event ID. Webhook attempts are bounded, best-effort, and logged on failure.
 
 ### Plugin releases
 

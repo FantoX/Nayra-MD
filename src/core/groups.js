@@ -71,7 +71,7 @@ export class Groups {
       throw new CommandError("Invalid group setting.");
     if (name === "chatbotgc" && enabled && !canAutoReply(this.config))
       throw new CommandError(
-        "The chatbot isn't set up on this bot yet. Ask one of Nayra's mods to set it up.",
+        "The chatbot isn't set up on this bot yet. Ask one of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods to set it up.",
       );
     const settings = { ...(await this.settings(chat)), [name]: enabled };
     await this.db.set(`settings:${chat}`, settings);
@@ -106,17 +106,17 @@ export class Groups {
     };
     const memberFor = (data, ids) =>
       data.participants.find((member) => overlaps(contactIds(member), ids));
-    // Group commands are for the group's admins. Nayra's mods can use them
-    // too, wherever Nayra itself is an admin.
+    // Group commands are for the group's admins. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can use them
+    // too, wherever 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ itself is an admin.
     const requireAdmin = async (bot = true) => {
       const data = await info();
       const admin = isAdmin(memberFor(data, senderIds));
       if (!admin && !isModerator)
         throw new CommandError(
-          "Only group admins and Nayra's mods can use this command.",
+          "Only group admins and 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can use this command.",
         );
       if ((bot || !admin) && !isAdmin(memberFor(data, botIds)))
-        throw new CommandError("Make Nayra a group admin first.");
+        throw new CommandError("Make 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ a group admin first.");
       return data;
     };
     const mutate = async (work) => {
@@ -198,7 +198,7 @@ export class Groups {
           !overlaps(senderIds, userIds(data.owner, data.ownerPn))
         )
           throw new CommandError(
-            "Only the group's creator and Nayra's mods can review a group cleanup.",
+            "Only the group's creator and 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods can review a group cleanup.",
           );
         const protectedIds = [
           ...botIds,
@@ -269,7 +269,7 @@ export class Groups {
             member.admin === "superadmin")
         )
           throw new CommandError(
-            "You, Nayra, Nayra's mods and the group's creator are protected from this.",
+            "You, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟, 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s mods and the group's creator are protected from this.",
           );
         if (action === "remove" && isAdmin(member))
           throw new CommandError("Demote that admin before removing them.");
@@ -475,7 +475,7 @@ export class Groups {
         const own = overlaps(ids, botIds);
         if (!own && !isAdmin(memberFor(data, botIds)))
           throw new CommandError(
-            "Make Nayra a group admin to delete other members' messages.",
+            "Make 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ a group admin to delete other members' messages.",
           );
         await this.erase(
           chat,
@@ -579,8 +579,8 @@ export class Groups {
     ]);
     if (isGroup) {
       if (!overlaps(addressed, botIds)) return skip("not_addressed");
-      // A mention of everyone isn't a question for Nayra, unless it also
-      // replies to one of Nayra's messages.
+      // A mention of everyone isn't a question for 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟, unless it also
+      // replies to one of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s messages.
       if (
         details.massMention &&
         !overlaps(
@@ -622,7 +622,7 @@ export class Groups {
         charged,
       );
     if (!request) {
-      // Tagging Nayra on its own under a message too long to read.
+      // Tagging 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ on its own under a message too long to read.
       if (
         quote.length > MAX_CHATBOT_TEXT &&
         (!isGroup ||
@@ -674,7 +674,7 @@ export class Groups {
         `Your message and the one you replied to are too long together (my limit is ${limit} characters). Shorten your question, or reply to a shorter message.`,
         true,
       );
-    // A quote of Nayra's own earlier reply is text the bot wrote, so only the
+    // A quote of 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s own earlier reply is text the bot wrote, so only the
     // user's words are screened. Prompt Guard often misreads long non-English
     // replies (for example a translation request about one) as injections.
     const quotesBot =
@@ -705,7 +705,7 @@ export class Groups {
         : {}),
       durationMs: elapsed(),
     });
-    // With web search on, the model may decide to search. Nayra then posts
+    // With web search on, the model may decide to search. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ then posts
     // "Searching the web…" and later edits that message into the answer.
     let searching = null;
     const web = this.config.chatbotWebSearch
@@ -784,7 +784,7 @@ export class Groups {
           ? "I couldn't finish the web search. Try again in a moment."
           : isGroup
             ? "The group chatbot is unavailable right now. Try again later."
-            : "Nayra’s chatbot is unavailable right now. Try again later.",
+            : "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟’s chatbot is unavailable right now. Try again later.",
       );
     }
   }
@@ -824,7 +824,7 @@ export class Groups {
           [];
         const ownLinks = await group.ownInvites(links);
         if (!ownLinks) {
-          // Nobody is removed for giving Nayra a link to download from.
+          // Nobody is removed for giving 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ a link to download from.
           const kick = settings.antilinkAction !== "delete" && !isCommand;
           const removed = kick && (await group.removeSender());
           const deleted = settings.antilinkAction !== "kick" || !removed;

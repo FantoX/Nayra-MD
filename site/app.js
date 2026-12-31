@@ -229,7 +229,7 @@ function remind() {
 }
 
 const DEMOS = {
-  ping: () => reply({ text: ["Pong. Nayra is here."] }),
+  ping: () => reply({ text: ["Pong. 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ is here."] }),
   menu: () =>
     reply({
       text: [
@@ -254,7 +254,7 @@ const DEMOS = {
     reply({
       media: film(
         "play",
-        "Nayra finds Neon Drive, asks for MP3 and 192 kbps, then sends the audio.",
+        "𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ finds Neon Drive, asks for MP3 and 192 kbps, then sends the audio.",
         { width: 576, height: 534 },
       ),
       text: ["Pick the format and quality, and the song arrives in the chat."],
@@ -318,7 +318,7 @@ async function answer(words) {
       text: [
         `\`-${command}\``,
         all[command],
-        "That one needs a real chat. Link Nayra to WhatsApp to use it.",
+        "That one needs a real chat. Link 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟ to WhatsApp to use it.",
       ],
     });
   const [closest, off] = [
@@ -352,7 +352,7 @@ function chat(text) {
   if (/pok[eé]mon|lapras/i.test(text)) return wild();
   if (/\b(hi|hello|hey|namaste)\b/i.test(text))
     return reply({
-      text: ["Hi, I'm Nayra. What shall we do?"],
+      text: ["Hi, I'm 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟. What shall we do?"],
       choices: START,
     });
   reply({

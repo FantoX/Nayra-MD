@@ -183,7 +183,7 @@ export class PluginRegistry extends EventEmitter {
       }),
     );
   }
-  // Nayra's command names have no dashes. "set-icon" still finds "seticon".
+  // 𝝖m︩︪፝֟b︩︪𐐲፝֟𖹭︩︪𑂘e︪︩፝֟'s command names have no dashes. "set-icon" still finds "seticon".
   find(name) {
     return (
       this.commands.get(name) ?? this.commands.get(name?.replaceAll("-", ""))
