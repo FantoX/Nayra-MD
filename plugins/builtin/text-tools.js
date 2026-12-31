@@ -346,6 +346,7 @@ export default {
     rawText = text,
     quoted,
     prefix,
+    botName,
     reply,
     sendFile,
     signal,
@@ -390,7 +391,7 @@ export default {
           if (!input) return reply(`Add text after ${prefix}style ${option}.`);
           return sendText(stylize(input, option));
         }
-        const input = inputText.slice(0, 200) || "Nayra";
+        const input = inputText.slice(0, 200) || botName || "Nayra";
         return reply(
           `${STYLES.map((style) => `*${style}:* ${stylize(input, style)}`).join("\n")}\n\nUse ${prefix}style <name> <text>`,
         );

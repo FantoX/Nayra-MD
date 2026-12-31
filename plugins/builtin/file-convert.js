@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { botNameOf } from "../../src/core/bot-name.js";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import {
@@ -824,15 +825,16 @@ export default {
     log,
     tempFile,
     quoteProfile,
+    botName,
   }) {
     signal.throwIfAborted();
     const need = (what) =>
       reply(
         `Send ${what} with ${prefix}${command} as the caption, or reply to it with ${prefix}${command}.`,
       );
-    const packName = process.env.STICKER_PACK?.trim() || "Nayra";
-    const authorName =
-      process.env.STICKER_AUTHOR?.trim() || senderName || "Nayra";
+    const bot = botNameOf(botName);
+    const packName = process.env.STICKER_PACK?.trim() || bot;
+    const authorName = process.env.STICKER_AUTHOR?.trim() || senderName || bot;
     const sendSticker = async (
       sharp,
       data,

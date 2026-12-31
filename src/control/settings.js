@@ -1,11 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { readConfig, readEnvFile } from "../config.js";
+import { DEFAULT_BOT_NAME, readConfig, readEnvFile } from "../config.js";
 import { sealedStore } from "../storage/crypto.js";
 import { httpError } from "./access.js";
 
 export const editableEnvironment = Object.freeze({
+  BOT_NAME: "Bot display name",
   PREFIX: "Command prefix",
-  OWNER_NUMBERS: "Phone numbers that are always Nayra's mods",
+  OWNER_NUMBERS: "Phone numbers that are always bot mods",
   LOG_LEVEL: "Log level",
   REVIVE_DEBUG: "Trace revive requests in logs (true/false)",
   PLUGIN_GITHUB_USER: "Official plugin account",
@@ -13,7 +14,7 @@ export const editableEnvironment = Object.freeze({
   GROQ_MODELS: "Groq text models (comma-separated)",
   AI_VOICE_ENABLED: "Allow Groq voice questions (true/false)",
   ALLOW_PM_CHATBOT:
-    "Allow Nayra's mods to enable AI replies for all PMs (true/false)",
+    "Allow bot mods to enable AI replies for all PMs (true/false)",
   PM_AUTO_REPLY_LIST: "PM auto-reply list",
   PM_AUTO_REPLY_EXCEPTION: "PM auto-reply exceptions",
   CONNECT_ON_START: "Connect on startup",
@@ -33,18 +34,24 @@ export const editableEnvironment = Object.freeze({
   MAX_CONCURRENT_COMMANDS: "Concurrent chats",
   COMMAND_TIMEOUT_MS: "Command time limit in milliseconds (empty for no limit)",
   MENU_MEDIA:
-    "Nayra's picture in replies: image or MP4 (assets/ file or https URL)",
+    "Bot picture in replies: image or MP4 (assets/ file or https URL)",
   AUTH_CHECKPOINT_MS: "Auth checkpoint interval in milliseconds",
 });
 
 export class RuntimeSettings {
-  constructor(store, config, env, { envFile, inheritedPrefix } = {}) {
+  constructor(
+    store,
+    config,
+    env,
+    { envFile, inheritedPrefix, inheritedBotName } = {},
+  ) {
     this.db = sealedStore(store, config, "control:settings");
     this.config = config;
     this.hostSessions = [...config.sessions];
     this.env = { ...env };
     this.envFile = envFile;
     this.inheritedPrefix = inheritedPrefix;
+    this.inheritedBotName = inheritedBotName;
     this.pending = Promise.resolve();
   }
   async load() {
@@ -133,6 +140,14 @@ export class RuntimeSettings {
       };
     });
   }
+  deploymentBotName() {
+    const raw = this.envFile
+      ? (readEnvFile(this.envFile).BOT_NAME ?? this.inheritedBotName)
+      : this.env.BOT_NAME;
+    return typeof raw === "string" && raw.trim()
+      ? raw.trim()
+      : DEFAULT_BOT_NAME;
+  }
   deploymentPrefix() {
     return (
       (this.envFile
@@ -140,10 +155,17 @@ export class RuntimeSettings {
         : this.env.PREFIX) ?? "-"
     );
   }
-  workerEnv(id, profile = this.profile(id), defaultPrefix = this.env.PREFIX) {
+  workerEnv(
+    id,
+    profile = this.profile(id),
+    defaultPrefix = this.env.PREFIX,
+    defaultBotName = this.config.botName ?? DEFAULT_BOT_NAME,
+  ) {
+    const botName = profile.overrides.BOT_NAME?.trim() || defaultBotName;
     return {
       ...this.env,
       ...profile.overrides,
+      BOT_NAME: botName,
       PREFIX: profile.overrides.PREFIX || defaultPrefix,
       SESSION_ID: id,
       NAYRA_WORKER: "1",
@@ -151,9 +173,13 @@ export class RuntimeSettings {
       SESSIONS: this.config.sessions.join(","),
     };
   }
-  environment(id, defaultPrefix = this.deploymentPrefix()) {
+  environment(
+    id,
+    defaultPrefix = this.deploymentPrefix(),
+    defaultBotName = this.deploymentBotName(),
+  ) {
     const profile = this.profile(id);
-    const env = this.workerEnv(id, profile, defaultPrefix);
+    const env = this.workerEnv(id, profile, defaultPrefix, defaultBotName);
     const defaults = {
       OWNER_NUMBERS: "",
       LOG_LEVEL: "info",
@@ -191,20 +217,28 @@ export class RuntimeSettings {
     return {
       revision: this.data.revision,
       fields: Object.entries(editableEnvironment).map(([key, label]) =>
-        key === "PREFIX"
+        key === "BOT_NAME"
           ? {
               key,
               label,
-              value: env.PREFIX,
-              overridden: Boolean(profile.overrides.PREFIX),
-              defaultValue: defaultPrefix,
+              value: env.BOT_NAME,
+              overridden: Boolean(profile.overrides.BOT_NAME),
+              defaultValue: defaultBotName,
             }
-          : {
-              key,
-              label,
-              value: profile.overrides[key] ?? this.env[key] ?? defaults[key],
-              overridden: Object.hasOwn(profile.overrides, key),
-            },
+          : key === "PREFIX"
+            ? {
+                key,
+                label,
+                value: env.PREFIX,
+                overridden: Boolean(profile.overrides.PREFIX),
+                defaultValue: defaultPrefix,
+              }
+            : {
+                key,
+                label,
+                value: profile.overrides[key] ?? this.env[key] ?? defaults[key],
+                overridden: Object.hasOwn(profile.overrides, key),
+              },
       ),
       protected: [
         "PANEL_PROXY_TOKEN",
@@ -271,19 +305,28 @@ export class RuntimeSettings {
       );
     const overrides = { ...this.profile(id).overrides };
     for (const [key, value] of Object.entries(values)) {
-      if (value === null || (key === "PREFIX" && value === ""))
+      if (
+        value === null ||
+        ((key === "PREFIX" || key === "BOT_NAME") && value.trim() === "")
+      )
         delete overrides[key];
-      else overrides[key] = value;
+      else overrides[key] = key === "BOT_NAME" ? value.trim() : value;
     }
     const defaultPrefix = this.deploymentPrefix();
+    const defaultBotName = this.deploymentBotName();
     try {
       readConfig(
-        this.workerEnv(id, { ...this.profile(id), overrides }, defaultPrefix),
+        this.workerEnv(
+          id,
+          { ...this.profile(id), overrides },
+          defaultPrefix,
+          defaultBotName,
+        ),
       );
     } catch {
       throw httpError(
         400,
-        "One or more environment values are invalid. Check numbers, owners, prefix, and log level.",
+        "One or more environment values are invalid. Check bot name, numbers, owners, prefix, and log level.",
       );
     }
     await this.change(() => {
@@ -311,6 +354,6 @@ export class RuntimeSettings {
         },
       };
     });
-    return this.environment(id, defaultPrefix);
+    return this.environment(id, defaultPrefix, defaultBotName);
   }
 }

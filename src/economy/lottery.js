@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import { botPossessive } from "../core/bot-name.js";
 
 export const LOTTERY = {
   price: 100,
@@ -138,7 +139,7 @@ export function ticketRanges(round) {
 }
 
 // Redraws the winner from the saved round and says whether it matches.
-export function proofText(round, prefix) {
+export function proofText(round, prefix, botName) {
   if (!round.settled)
     return panel(
       "🔎 *LOTTERY PROOF*",
@@ -162,7 +163,7 @@ export function proofText(round, prefix) {
     "🔎 *LOTTERY PROOF*",
     fair
       ? "✅ The last draw was fair."
-      : "⚠️ The saved result doesn't match the draw. Please tell Nayra's mods.",
+      : `⚠️ The saved result doesn't match the draw. Please tell ${botPossessive(botName)} mods.`,
     [
       "🔒 The secret number matches the one locked before ticket sales.",
       `🎟️ Drawing again from ${ticketCount(total)} gives ticket *#${round.ticket + 1}*, the same winner.`,

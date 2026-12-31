@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import qrcode from "qrcode";
-import { isCommandPrefix, readConfig } from "../config.js";
+import { isBotName, isCommandPrefix, readConfig } from "../config.js";
 import { Moderation } from "../core/moderation.js";
 import { Usage } from "../core/usage.js";
 import { recordCodec as authCodec, sealedStore } from "../storage/crypto.js";
@@ -177,12 +177,19 @@ export class Supervisor {
   launchEnv(id) {
     const profile = this.settings.profile(id);
     const prefix = profile.overrides.PREFIX || this.settings.deploymentPrefix();
+    const botName =
+      profile.overrides.BOT_NAME?.trim() || this.settings.deploymentBotName();
     if (!isCommandPrefix(prefix))
       throw httpError(
         400,
         "Use 1 to 8 non-space characters for PREFIX in .env.",
       );
-    const env = this.settings.workerEnv(id, profile, prefix);
+    if (!isBotName(botName))
+      throw httpError(
+        400,
+        "Use 1 to 40 printable characters without control characters for BOT_NAME in .env.",
+      );
+    const env = this.settings.workerEnv(id, profile, prefix, botName);
     const terminal = this.pairingTerminal?.isTTY === true;
     if (terminal && !Object.hasOwn(this.settings.data.profiles, id))
       env.CONNECT_ON_START = "true";

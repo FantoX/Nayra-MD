@@ -190,6 +190,7 @@ export default {
     command,
     text,
     prefix,
+    botName,
     signal,
     reply,
     show: clip,
@@ -262,7 +263,7 @@ export default {
           line = `💬 _"${words}"_\n\n— *${logText(quote.character?.name, 100)}*, ${logText(quote.anime?.name, 120)}`;
           // Longer quotes would be too small to read on a picture.
           if (words.length <= 220)
-            image = await card("promptCard", ["quote", words], {
+            image = await card("promptCard", ["quote", words, botName], {
               signal,
               log,
             });

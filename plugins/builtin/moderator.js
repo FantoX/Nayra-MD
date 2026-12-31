@@ -1,6 +1,7 @@
 import { chatbotStyles } from "../../src/core/chatbot.js";
 import { tag } from "../../src/core/jid.js";
-import { MODS_ONLY } from "../../src/core/moderation.js";
+import { modsOnlyText } from "../../src/core/moderation.js";
+import { botNameOf, botPossessive } from "../../src/core/bot-name.js";
 import { panel, row } from "../../src/economy/format.js";
 
 const MODS_PER_PAGE = 60;
@@ -150,6 +151,7 @@ export default {
     isGroup,
     isModerator,
     prefix,
+    botName,
     targetIds,
     moderation,
     reply,
@@ -163,13 +165,15 @@ export default {
     photo,
     banner,
   }) {
-    // Everything about the bot itself comes with Nayra's own clip.
+    const bot = botNameOf(botName);
+    const botPoss = botPossessive(bot);
+    // Everything about the bot itself comes with the bot's own clip.
     const pictured = async (text, options = {}) =>
       interactive
         ? interactive({ text, ...options, ...(await banner?.()) })
         : reply(text, options);
     if (!["mods", "charlist"].includes(command) && !isModerator)
-      return reply(MODS_ONLY);
+      return reply(modsOnlyText(bot));
     switch (command) {
       case "broadcast": {
         const preview = await broadcast(args);
@@ -196,7 +200,7 @@ export default {
       case "charlist": {
         const current = await moderation.chatbotStyle();
         return pictured(
-          panel("🤖 *NAYRA'S AI STYLES*", [
+          panel(`🤖 *${botPoss.toUpperCase()} AI STYLES*`, [
             ...Object.entries(chatbotStyles).map(
               ([name, hint]) =>
                 `${name === current ? "✅" : "▸"} *${name}*${name === current ? " · in use" : ""}\n      _${hint}_`,
@@ -263,13 +267,13 @@ export default {
         if (!enabled)
           return reply(
             changed
-              ? `${person} is no longer one of Nayra's mods.`
-              : `${person} isn't one of Nayra's mods.`,
+              ? `${person} is no longer one of ${botPoss} mods.`
+              : `${person} isn't one of ${botPoss} mods.`,
             { mentions },
           );
         const text = changed
-          ? `🧣 ${person} is now one of Nayra's mods.`
-          : `${person} is already one of Nayra's mods.`;
+          ? `🧣 ${person} is now one of ${botPoss} mods.`
+          : `${person} is already one of ${botPoss} mods.`;
         const image = changed && (await photo?.(ids[0]));
         return image && interactive
           ? interactive({ text, mentions, image })
@@ -286,14 +290,14 @@ export default {
           number * MODS_PER_PAGE,
         );
         const text = [
-          "🧣 *Nayra Mods* 🧣",
+          `🧣 *${bot} Mods* 🧣`,
           "",
           ...mentions.map((id) => `〄 ${tag(id)}`),
           "",
           ...(pages > 1 ? [`Page ${number}/${pages}`, ""] : []),
           "📛 *Please don't spam them, or you may be blocked.*",
           `🎀 For any help, send *${prefix}support*.`,
-          "💫 Thanks for using *Nayra*.",
+          `💫 Thanks for using *${bot}*.`,
         ].join("\n");
         return pictured(text, { mentions });
       }
@@ -303,7 +307,7 @@ export default {
         const text = page(
           [...settings.bannedUsers, ...settings.bannedGroups],
           args[0],
-          "🚫 *BANNED FROM NAYRA*",
+          `🚫 *BANNED FROM ${bot.toUpperCase()}*`,
           prefix,
           command,
           (id) => {
@@ -323,7 +327,7 @@ export default {
         const enabled = command === "bangroup";
         await moderation.setGroup(id, enabled);
         return reply(
-          `Bot commands ${enabled ? "disabled" : "enabled"} for ${id === chat ? "this group" : id}. Nayra's mods can still use them.`,
+          `Bot commands ${enabled ? "disabled" : "enabled"} for ${id === chat ? "this group" : id}. ${botPoss} mods can still use them.`,
         );
       }
       case "mode": {
@@ -333,7 +337,7 @@ export default {
             panel("🌐 *BOT MODE*", [
               ...Object.entries({
                 public: "Everyone can use public commands",
-                private: "Only Nayra's mods can use commands",
+                private: `Only ${botPoss} mods can use commands`,
                 self: "Only the linked account can use commands",
               }).map(
                 ([name, about]) =>
@@ -347,7 +351,7 @@ export default {
           return reply(`Use ${prefix}mode public|private|self`);
         await moderation.setMode(args[0].toLowerCase());
         return reply(
-          `Mode: ${args[0].toLowerCase()}. ${args[0].toLowerCase() === "self" ? "Only commands sent by the linked bot account are accepted." : args[0].toLowerCase() === "private" ? "Only Nayra's mods can use commands." : "Everyone can use public commands."}`,
+          `Mode: ${args[0].toLowerCase()}. ${args[0].toLowerCase() === "self" ? "Only commands sent by the linked bot account are accepted." : args[0].toLowerCase() === "private" ? `Only ${botPoss} mods can use commands.` : "Everyone can use public commands."}`,
         );
       }
       case "getcmd":
@@ -370,7 +374,7 @@ export default {
           return reply(`Use ${prefix}pm on|off`);
         await moderation.setPm(args[0].toLowerCase() === "on");
         return reply(
-          `PM commands: ${args[0].toLowerCase()}. Nayra's mods can still use them.`,
+          `PM commands: ${args[0].toLowerCase()}. ${botPoss} mods can still use them.`,
         );
     }
   },

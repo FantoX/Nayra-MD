@@ -3,6 +3,7 @@ import { writeFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import { isTransient, messageContext } from "./identity.js";
 import { findMedia, readMedia } from "./media.js";
+import { botNameOf } from "./bot-name.js";
 import { CommandError } from "./moderation.js";
 
 async function preparePhoto(download, photo, tempFile, signal) {
@@ -50,10 +51,11 @@ export async function stageBroadcast({
   signal,
   log,
   prefix,
+  botName,
 }) {
   if (isGroup)
     throw new CommandError(
-      "Prepare group announcements in a private chat with Nayra.",
+      `Prepare group announcements in a private chat with ${botNameOf(botName)}.`,
     );
   const groups = [
     ...new Set(

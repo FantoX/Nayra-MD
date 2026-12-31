@@ -1,3 +1,4 @@
+import { botNameOf, botPossessive } from "../core/bot-name.js";
 import {
   bar,
   cleanName,
@@ -315,7 +316,9 @@ export class PokemonGame {
         fail("Cannot identify this request. Send a fresh command.");
       if (command === "wilddrop") {
         if (!context.isGroup || !context.isModerator)
-          fail("Only Nayra's mods can post wild drops, and only in groups.");
+          fail(
+            `Only ${botPossessive(this.config)} mods can post wild drops, and only in groups.`,
+          );
         if (args.length) fail("Use wilddrop without arguments.");
         return (
           (await this.dropWild(tx, context.chat, context.prefix ?? "-")) ?? {
@@ -329,7 +332,9 @@ export class PokemonGame {
         );
       if (command === "resetpokemon") {
         if (!context.isModerator)
-          fail("Only Nayra's mods can archive or restore a trainer.");
+          fail(
+            `Only ${botPossessive(this.config)} mods can archive or restore a trainer.`,
+          );
         const [action, ...terms] = args;
         if (
           !["archive", "restore"].includes(action) ||
@@ -828,7 +833,7 @@ export class PokemonGame {
       commands.map((command) => `\`${prefix}${command}\``).join(" · ");
     return panel(
       [
-        "🎮 *NAYRA POKÉMON*",
+        `🎮 *${botNameOf(this.config).toUpperCase()} POKÉMON*`,
         "_Catch, train and battle. NC is game-only currency._",
       ],
       p

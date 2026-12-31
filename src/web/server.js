@@ -9,6 +9,19 @@ import { Access, httpError } from "../control/access.js";
 import { Audit, LogBuffer } from "../control/logs.js";
 import { solitaireStatic, solitaireApi } from "./solitaire.js";
 import { panelTransport } from "./proxy.js";
+import {
+  DEFAULT_BOT_NAME,
+  botNameOf,
+  replaceBotName,
+} from "../core/bot-name.js";
+
+const htmlAttr = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 
 const staticFiles = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
@@ -57,6 +70,8 @@ export function createWebServer({
   logs = new LogBuffer(),
   audit = new Audit(store, config),
 }) {
+  const botName = botNameOf(config);
+  const productName = botName === DEFAULT_BOT_NAME ? "Project Nayra" : botName;
   if (config.allowInsecureHttp) logger.warn("insecure_http_enabled");
   const limiter = new RateLimiter({ maxKeys: 4096 });
   const locks = new Set();
@@ -124,21 +139,46 @@ export function createWebServer({
         let content = await readFile(
           new URL(`../../web/${file}`, import.meta.url),
         );
-        if (file === "index.html") {
-          const assets = await Promise.all(
-            ["app.js", "styles.css"].map((name) =>
-              readFile(new URL(`../../web/${name}`, import.meta.url)),
-            ),
+        if (
+          file === "index.html" ||
+          file === "player/index.html" ||
+          file === "solitaire/index.html"
+        ) {
+          let html = replaceBotName(
+            content.toString("utf8"),
+            htmlAttr(botName),
           );
-          const version = createHash("sha256")
-            .update(assets[0])
-            .update(assets[1])
-            .digest("hex")
-            .slice(0, 12);
-          content = content
-            .toString("utf8")
-            .replace('src="/app.js"', `src="/app.js?v=${version}"`)
-            .replace('href="/styles.css"', `href="/styles.css?v=${version}"`);
+          html = html.replace(
+            "<html ",
+            `<html data-bot-name="${htmlAttr(botName)}" `,
+          );
+          if (file === "solitaire/index.html") {
+            const initial = htmlAttr(
+              botName === DEFAULT_BOT_NAME
+                ? "N"
+                : botName.trim()[0].toUpperCase(),
+            );
+            html = html.replace(
+              '>N<span aria-hidden="true">♠</span>',
+              `>${initial}<span aria-hidden="true">♠</span>`,
+            );
+          }
+          if (file === "index.html") {
+            const assets = await Promise.all(
+              ["app.js", "styles.css"].map((name) =>
+                readFile(new URL(`../../web/${name}`, import.meta.url)),
+              ),
+            );
+            const version = createHash("sha256")
+              .update(assets[0])
+              .update(assets[1])
+              .digest("hex")
+              .slice(0, 12);
+            html = html
+              .replace('src="/app.js"', `src="/app.js?v=${version}"`)
+              .replace('href="/styles.css"', `href="/styles.css?v=${version}"`);
+          }
+          content = html;
         }
         res.writeHead(200, { "Content-Type": mime });
         return res.end(content);
@@ -192,7 +232,8 @@ export function createWebServer({
         return json(200, {
           actor: access.public(actor),
           csrf: auth.csrf ?? null,
-          product: "Project Nayra",
+          product: productName,
+          botName,
           timezone: "UTC",
         });
       if (req.method === "POST") {

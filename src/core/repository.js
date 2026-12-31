@@ -106,17 +106,34 @@ async function report(signal, now) {
   };
 }
 
-export async function repositoryText({ signal, now = Date.now() } = {}) {
-  if (cached?.until > now) return cached.text;
-  let result = {};
-  try {
-    result = await report(signal, now);
-  } catch {
-    // Without GitHub the link still helps.
-    signal?.throwIfAborted();
+import { DEFAULT_BOT_NAME, botNameOf } from "./bot-name.js";
+
+export async function repositoryText({
+  signal,
+  now = Date.now(),
+  botName = DEFAULT_BOT_NAME,
+} = {}) {
+  const name = botNameOf(botName);
+  let result = cached?.until > now ? cached.result : null;
+  if (!result) {
+    result = {};
+    try {
+      result = await report(signal, now);
+    } catch {
+      // Without GitHub the link still helps.
+      signal?.throwIfAborted();
+    }
+    cached = { result, until: now + (result.blocks ? FRESH_MS : RETRY_MS) };
   }
-  const text = panel(
-    ["🎀 *PROJECT NAYRA*", "_Open source on GitHub_"],
+  const heading =
+    name === DEFAULT_BOT_NAME
+      ? ["🎀 *PROJECT NAYRA*", "_Open source on GitHub_"]
+      : [
+          `🎀 *${name.toUpperCase()}*`,
+          "_Powered by Project Nayra · Open source on GitHub_",
+        ];
+  return panel(
+    heading,
     ...(result.blocks ?? [
       result.missing
         ? "🔒 _The repository isn't public yet. Its stars, forks and issues show up here as soon as it is._"
@@ -124,9 +141,7 @@ export async function repositoryText({ signal, now = Date.now() } = {}) {
     ]),
     [
       `🔗 ${REPO_URL}`,
-      result.blocks && "⭐ _Like Nayra? A star on GitHub helps a lot._",
+      result.blocks && "⭐ _Like Project Nayra? A star on GitHub helps a lot._",
     ],
   );
-  cached = { text, until: now + (result.blocks ? FRESH_MS : RETRY_MS) };
-  return text;
 }

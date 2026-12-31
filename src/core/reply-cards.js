@@ -68,13 +68,14 @@ const PROMPTS = {
 };
 
 // A truth question, a dare, a fun fact or another short line.
-export async function promptCard(kind, text) {
+export async function promptCard(kind, text, botName = "Nayra") {
   const { title, mark, from, to } = PROMPTS[kind];
   const height = 600;
+  const label = String(botName || "Nayra").toUpperCase();
   const [chip, body, sign, big] = await Promise.all([
     words(title, { size: 30, width: 500, color: INK }),
     words(text, { size: 66, width: WIDTH - PAD * 2 - 40, height: 300 }),
-    words("NAYRA", { size: 24, width: 300, color: "#ffffff" }),
+    words(label, { size: 24, width: 420, color: "#ffffff" }),
     words(mark, { size: 620, width: 700, color: "#ffffff" }),
   ]);
   const sharp = await load();

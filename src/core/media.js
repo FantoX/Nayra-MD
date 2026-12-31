@@ -200,7 +200,7 @@ export async function readMedia(
 export async function reviveMedia(
   download,
   quoted,
-  { signal, tempFile, trace, originalReason },
+  { signal, tempFile, trace, originalReason, botName = "Nayra" },
 ) {
   const media = findMedia(quoted?.content);
   if (!quoted?.viewOnce || !["image", "video", "audio"].includes(media?.kind)) {
@@ -220,7 +220,7 @@ export async function reviveMedia(
     if (originalReason === "original_unavailable") {
       trace?.("view_once_marker_only");
       throw new CommandError(
-        "WhatsApp sent Nayra a view-once notice without the media. There’s no file to download.",
+        `WhatsApp sent ${botName} a view-once notice without the media. There’s no file to download.`,
       );
     }
     const missing =
@@ -274,7 +274,7 @@ export async function reviveMedia(
     ptt: media.node.ptt === true,
     caption: (
       (typeof media.node.caption === "string" && media.node.caption) ||
-      "View-once media revived · Nayra"
+      `View-once media revived · ${botName}`
     ).slice(0, 4000),
   });
 }

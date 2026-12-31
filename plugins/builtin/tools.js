@@ -195,7 +195,7 @@ export default {
         type: "image",
         data,
         mimetype: "image/jpeg",
-        caption: "Nayra · local 2× upscale, capped at 4096px.",
+        caption: `${context.botName || "Nayra"} · local 2× upscale, capped at 4096px.`,
       });
     } catch (error) {
       signal.throwIfAborted();

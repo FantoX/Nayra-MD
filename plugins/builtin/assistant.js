@@ -1,4 +1,5 @@
 import { aiCommandPrompt, aiPrompt } from "../../src/core/ai-persona.js";
+import { botNameOf, botPossessive } from "../../src/core/bot-name.js";
 
 export default {
   name: "assistant",
@@ -25,12 +26,14 @@ export default {
     },
   ],
   async run(ctx) {
-    const { command, args, prefix, reply, signal, log, senderName } = ctx;
+    const { command, args, prefix, botName, reply, signal, log, senderName } =
+      ctx;
+    const bot = botNameOf(botName);
     if (command === "greet") {
       const message =
         "👋 Hi " +
         (senderName || "there") +
-        "! Open the menu to browse Nayra's commands.";
+        `! Open the menu to browse ${botPossessive(bot)} commands.`;
       return ctx.interactive
         ? ctx.interactive({
             ...(await ctx.banner?.()),
@@ -81,7 +84,7 @@ export default {
     } catch (err) {
       signal.throwIfAborted();
       log.warn({ err }, "assistant_answer_failed");
-      return reply("Nayra couldn't get an AI answer. Try again shortly.");
+      return reply(`${bot} couldn't get an AI answer. Try again shortly.`);
     }
     return reply(answer);
   },

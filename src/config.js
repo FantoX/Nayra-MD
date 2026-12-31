@@ -6,6 +6,9 @@ import { playOrigin } from "./games/solitaire-web.js";
 import { aiProviders } from "./core/chatbot.js";
 import { groqModels, resolveGroqKey } from "./core/groq.js";
 import { proxyPeers } from "./web/proxy.js";
+import { DEFAULT_BOT_NAME, isBotName } from "./core/bot-name.js";
+
+export { DEFAULT_BOT_NAME, isBotName };
 
 export function readEnvFile(path) {
   try {
@@ -21,6 +24,7 @@ export function loadEnvironment(path = ".env") {
     loadEnvFile(path);
     const file = readEnvFile(path);
     if (file.PREFIX !== undefined) process.env.PREFIX = file.PREFIX;
+    if (file.BOT_NAME !== undefined) process.env.BOT_NAME = file.BOT_NAME;
     if (file.PANEL_PUBLIC_URL && file.PANEL_PROXY_TOKEN) {
       for (const key of [
         "PANEL_PUBLIC_URL",
@@ -105,6 +109,15 @@ export function readConfig(env = process.env) {
     !/^mongodb(?:\+srv)?:\/\//.test(env.MONGODB_URI ?? "")
   )
     throw new Error("Set MONGODB_URI for MongoDB");
+  const rawBotName = env.BOT_NAME;
+  const botName =
+    rawBotName === undefined || rawBotName.trim() === ""
+      ? DEFAULT_BOT_NAME
+      : rawBotName.trim();
+  if (!isBotName(botName))
+    throw new Error(
+      "BOT_NAME must be 1–40 printable characters without control characters",
+    );
   const prefix = env.PREFIX ?? "-";
   if (!isCommandPrefix(prefix))
     throw new Error("PREFIX must be 1–8 non-space characters");
@@ -193,6 +206,7 @@ export function readConfig(env = process.env) {
   return {
     sessionId,
     sessions,
+    botName,
     prefix,
     pluginGithubUser,
     owners: phoneList("OWNER_NUMBERS"),

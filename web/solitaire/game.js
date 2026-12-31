@@ -192,7 +192,7 @@ function apply(result) {
       "One quick confirmation keeps your board yours, even if a play link is forwarded.";
     $("approval-command").textContent = result.command;
     $("connection").textContent = "Waiting for WhatsApp confirmation";
-    document.title = "Connect browser · Nayra Solitaire";
+    document.title = `Connect browser · ${document.documentElement.dataset.botName || "Nayra"} Solitaire`;
     return;
   }
   $("access").hidden = true;
@@ -200,7 +200,7 @@ function apply(result) {
   $("disconnect").hidden = false;
   $("connection").textContent =
     `${session} · ${result.board ? `Draw ${result.board.mode} · Saved` : "Ready to deal"}`;
-  document.title = "Solitaire · Nayra";
+  document.title = `Solitaire · ${document.documentElement.dataset.botName || "Nayra"}`;
   if (wasPending) say("Your browser is connected. Your saved table is ready.");
   const nextSignature = JSON.stringify({
     ...result,

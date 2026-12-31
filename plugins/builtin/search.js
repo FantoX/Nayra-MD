@@ -90,12 +90,13 @@ async function web(query, { signal, log, reply, show }) {
       )
     : reply(noResults(query));
 }
+import { botNameOf } from "../../src/core/bot-name.js";
 async function youtube(query, context) {
   const rows = (await context.youtubeSearch(query)).slice(0, 5);
   if (!rows.length) return context.reply(noResults(query));
   const image = await youtubeThumbnail(rows[0].thumbnail, context);
   return context.interactive({
-    text: `🔎 *Nayra · YouTube Search*\n\n*${clip(query, 160)}* · ${rows.length} ${rows.length === 1 ? "result" : "results"}\n\n${rows.map((row, i) => `${i + 1}. *${clip(row.title, 180)}*\n${[row.channel && `👤 ${clip(row.channel, 100)}`, row.duration && `⏱️ ${clip(row.duration, 32)}`].filter(Boolean).join(" · ")}\n🔗 ${row.url}`).join("\n\n")}`,
+    text: `🔎 *${botNameOf(context.botName)} · YouTube Search*\n\n*${clip(query, 160)}* · ${rows.length} ${rows.length === 1 ? "result" : "results"}\n\n${rows.map((row, i) => `${i + 1}. *${clip(row.title, 180)}*\n${[row.channel && `👤 ${clip(row.channel, 100)}`, row.duration && `⏱️ ${clip(row.duration, 32)}`].filter(Boolean).join(" · ")}\n🔗 ${row.url}`).join("\n\n")}`,
     fallbackText: `Send *${context.prefix}play <link>* with any video link above.`,
     ...(image ? { image } : {}),
     listTitle: "Choose video",

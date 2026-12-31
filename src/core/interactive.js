@@ -7,6 +7,7 @@ import {
 import { tag, userIds } from "./jid.js";
 import { CommandError } from "./moderation.js";
 import { withVideoThumbnail } from "./ffmpeg.js";
+import { botNameOf } from "./bot-name.js";
 
 const actorTag = (id) =>
   createHash("sha256").update(id).digest("hex").slice(0, 16);
@@ -443,7 +444,10 @@ export class Interactions {
           );
       // Nor does it know `code` there.
       bodyText = bodyText.replace(/(?<!`)`([^`\n]+)`(?!`)/g, "$1");
-      let header = { title: "Nayra", hasMediaAttachment: false };
+      let header = {
+        title: botNameOf(this.config),
+        hasMediaAttachment: false,
+      };
       if (image || video) {
         try {
           const media = await this.upload(image ?? video, async () => {
@@ -480,7 +484,7 @@ export class Interactions {
           interactiveMessage: {
             header,
             body: { text: bodyText },
-            footer: { text: "Nayra · Tap an option" },
+            footer: { text: `${botNameOf(this.config)} · Tap an option` },
             // Without a version, WhatsApp Web shows "This message couldn't
             // load" instead of the message.
             nativeFlowMessage: { buttons, messageVersion: 1 },

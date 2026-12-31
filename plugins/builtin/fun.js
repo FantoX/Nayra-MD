@@ -246,12 +246,16 @@ export default {
     show: clip,
     sendFile,
     senderName,
+    botName,
     signal,
     log,
   }) {
     signal.throwIfAborted();
     const show = async (heading, text) => {
-      const image = await card("promptCard", [command, text], { signal, log });
+      const image = await card("promptCard", [command, text, botName], {
+        signal,
+        log,
+      });
       const caption = `${heading}\n\n${text}`;
       if (clip) return clip("quiz", caption, { image });
       return image && interactive

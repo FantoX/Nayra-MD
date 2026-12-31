@@ -80,6 +80,7 @@ const state = (on) => (on ? "🟢 on" : "⚪ off");
 const chatbotOn =
   "💬 Group chatbot is on. Mention me or reply to one of my messages to chat. Only those messages go to the AI, and no chat history is kept.";
 
+import { botNameOf, replaceBotName } from "../../src/core/bot-name.js";
 export default {
   name: "group",
   groupOnly: true,
@@ -232,6 +233,7 @@ export default {
     text,
     rawText = text,
     prefix,
+    botName,
     group,
     quoted,
     reply,
@@ -354,7 +356,10 @@ export default {
           const lines = (on) =>
             Object.entries(FEATURES)
               .filter(([name]) => Boolean(settings[toggles[name]]) === on)
-              .map(([name, [icon, label]]) => `${icon} *${name}* · ${label}`);
+              .map(
+                ([name, [icon, label]]) =>
+                  `${icon} *${name}* · ${replaceBotName(label, botName)}`,
+              );
           const [on, off] = [lines(true), lines(false)];
           return controls(
             panel(
@@ -646,7 +651,7 @@ export default {
               ],
               chosen && !on
                 ? "_Anti-link is still off. Turn it on to start blocking links._"
-                : `_${SWITCHES.antilink[2]}_`,
+                : `_${replaceBotName(SWITCHES.antilink[2], botName)}_`,
             ),
             [
               on
@@ -677,7 +682,7 @@ export default {
           return controls(
             panel(`${icon} *${title}*`, [
               row("🚦", "Now", state(on)),
-              `_${about}_`,
+              `_${replaceBotName(about, botName)}_`,
             ]),
             [
               on
@@ -696,7 +701,7 @@ export default {
         await group.setFeature(command, enabled);
         if (enabled && command === "antilink")
           return reply(
-            `antilink: on. When a member sends a link, Nayra will ${LINK_ACTIONS[(await group.settings()).antilinkAction]}.`,
+            `antilink: on. When a member sends a link, ${botNameOf(botName)} will ${LINK_ACTIONS[(await group.settings()).antilinkAction]}.`,
           );
         if (enabled && command === "chatbotgc") return reply(chatbotOn);
         return reply(

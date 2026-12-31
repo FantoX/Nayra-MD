@@ -17,7 +17,7 @@ try {
     [
       "Created .env with private random credentials. Review it first.",
       "",
-      "Start Nayra and link WhatsApp without leaving the terminal:",
+      "Start the bot and link WhatsApp without leaving the terminal:",
       "  npm run start:pm2",
       "  npm run cli -- qr                        scan a QR code",
       "  npm run cli -- pair --phone 919876543210 or type a code on your phone",

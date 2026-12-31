@@ -1,5 +1,6 @@
 import { modsOnly } from "../plugins/manifest.js";
 import { commandAvailable } from "../plugins/requirements.js";
+import { DEFAULT_BOT_NAME, botNameOf } from "./bot-name.js";
 
 // What Nayra's chatbot may do with the bot's own commands.
 //
@@ -250,20 +251,39 @@ function distance(a, b) {
 // The command a plain-language request asks for, as { command, args }, or
 // null when the AI should decide. `hasTarget` is true when the message
 // mentions or replies to someone other than Nayra.
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function stripBotAddress(text, botName) {
+  const name = botNameOf(botName);
+  if (name === DEFAULT_BOT_NAME) return text;
+  const trimmed = name.trim();
+  if (trimmed.length < 2) return text;
+  const pattern = escapeRegex(trimmed);
+  const leading = new RegExp(`^(?:${pattern})(?=[\\s,!.:;-]|$)`, "i");
+  const trailing = new RegExp(`[\\s,]*(?:${pattern})[\\s?!.,]*$`, "i");
+  let out = text.replace(leading, "").replace(/^[\s,!.:;-]+/, "");
+  if (out !== text) return out;
+  return text.replace(trailing, "").trim();
+}
+
 export function routeRequest(
   text,
-  { registry, available = commandAvailable, hasTarget = false } = {},
+  { registry, available = commandAvailable, hasTarget = false, botName } = {},
 ) {
   let request = String(text ?? "")
     .replace(/\s+/g, " ")
     .trim();
   if (!request || request.length > 300 || /[\r\n]/.test(text)) return null;
   for (let i = 0; i < 8; i++) {
-    const next = request.replace(LEADING, "");
+    const stripped = stripBotAddress(request, botName);
+    const next = stripped.replace(LEADING, "");
     if (next === request) break;
     request = next;
   }
-  request = request.replace(TRAILING, "").trim();
+  request = stripBotAddress(
+    request.replace(TRAILING, "").trim(),
+    botName,
+  ).trim();
   if (!request) return null;
   const known = (word) => {
     const found = registry?.find?.(word);

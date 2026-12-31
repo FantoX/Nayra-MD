@@ -31,6 +31,7 @@ const svg = (markup, width, height) =>
       "</svg>",
   );
 
+import { botNameOf } from "../../src/core/bot-name.js";
 export default {
   name: "meme-cards",
   commands: [
@@ -67,8 +68,9 @@ export default {
       if (!post)
         return reply("Use " + prefix + "tweet <text>, or reply to a message.");
       const lines = post.match(/.{1,32}(?:\s|$)|.{1,32}/gu)?.slice(0, 6) ?? [];
+      const bot = botNameOf(ctx.botName);
       const author = xml(
-        displayName(senderName).slice(0, 33) || "Nayra player",
+        displayName(senderName).slice(0, 33) || `${bot} player`,
       );
       const height = 156 + lines.length * 31;
       const art = svg(
@@ -78,7 +80,9 @@ export default {
           (height - 52) +
           '" rx="20" fill="#192637"/><text x="54" y="78" fill="#92c8ed" font-family="sans-serif" font-size="23">' +
           author +
-          '</text><text x="54" y="112" fill="#b8c7d7" font-family="sans-serif" font-size="16">FICTIONAL POST · NAYRA</text><text x="54" y="146" fill="#f6f8fc" font-family="sans-serif" font-size="25">' +
+          '</text><text x="54" y="112" fill="#b8c7d7" font-family="sans-serif" font-size="16">FICTIONAL POST · ' +
+          xml(bot.toUpperCase()) +
+          '</text><text x="54" y="146" fill="#f6f8fc" font-family="sans-serif" font-size="25">' +
           lines
             .map(
               (line, i) =>

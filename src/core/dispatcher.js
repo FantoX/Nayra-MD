@@ -37,6 +37,12 @@ import {
 } from "./agent-commands.js";
 import { prefixCommands } from "./command-hints.js";
 import { CommandError, Moderation, MODS_ONLY } from "./moderation.js";
+import {
+  botFileSlug,
+  botNameOf,
+  botPossessive,
+  replaceBotName,
+} from "./bot-name.js";
 import { Groups, isGroupStatusNotice } from "./groups.js";
 import { Away } from "./away.js";
 import {
@@ -105,15 +111,15 @@ const NETWORK_ERRORS = new Set([
 const MAX_NOTICES = 50;
 // Why a command can't be used here. Self mode is missing on purpose: the
 // linked account is then a personal one and must not answer other people.
-const ACCESS_NOTICES = {
-  private_mode:
-    "🔒 Nayra is in private mode, so only Nayra's mods can use commands right now.",
-  pm_disabled:
-    "🔒 Commands are turned off in private chats. Use them in a group where Nayra is a member.",
-  user_banned:
-    "🚫 You're banned from using Nayra's commands. Ask one of Nayra's mods to lift the ban.",
-  group_banned:
-    "🚫 Nayra's commands are turned off in this group. One of Nayra's mods can turn them back on.",
+const accessNotices = (botName) => {
+  const name = botNameOf(botName);
+  const poss = botPossessive(name);
+  return {
+    private_mode: `🔒 ${name} is in private mode, so only ${poss} mods can use commands right now.`,
+    pm_disabled: `🔒 Commands are turned off in private chats. Use them in a group where ${name} is a member.`,
+    user_banned: `🚫 You're banned from using ${poss} commands. Ask one of ${poss} mods to lift the ban.`,
+    group_banned: `🚫 ${poss} commands are turned off in this group. One of ${poss} mods can turn them back on.`,
+  };
 };
 // Built-in plugins whose commands run through the shared economy game.
 const ECONOMY_PLUGINS = new Set(["economy", "casino", "social", "puzzles"]);
@@ -231,6 +237,9 @@ export class Dispatcher {
       chatControl,
       now,
     });
+    this.botName = botNameOf(config);
+    this.modsOnly = replaceBotName(MODS_ONLY, this.botName);
+    this.accessNotices = accessNotices(this.botName);
     this.startedAt = now();
     // Running command count per chat, total running, and the waiting queue.
     this.active = new Map();
@@ -558,7 +567,7 @@ export class Dispatcher {
         ? await resolveIds(socket, [jid]).catch(() => [jid])
         : senderIds;
       if (overlaps(botIds, ids))
-        return displayName(socket.user?.name) || "Nayra";
+        return displayName(socket.user?.name) || this.botName;
       const cached = ids.map((id) => this.contactNames.get(id)).filter(Boolean);
       const known =
         cached.find((entry) => entry.name)?.name ||
@@ -1209,9 +1218,9 @@ export class Dispatcher {
     const rateLimited = reason === "user_rate";
     let text;
     if (blocked) {
-      text = ACCESS_NOTICES[blocked] ?? MODS_ONLY;
+      text = this.accessNotices[blocked] ?? this.modsOnly;
     } else if (reason === "group_only") {
-      text = `👥 ${name} works in groups. Send it in a group where Nayra is a member.`;
+      text = `👥 ${name} works in groups. Send it in a group where ${this.botName} is a member.`;
     } else if (reason === "button") {
       text = `I couldn't read that choice. Send the command again for a fresh menu, or type the command yourself (${this.config.prefix}menu lists them all).`;
     } else if (reason === "offline") {
@@ -1222,8 +1231,8 @@ export class Dispatcher {
     } else {
       const busy =
         reason === "chat_busy"
-          ? "Nayra is still working on a command in this chat."
-          : "Nayra is busy processing commands.";
+          ? `${this.botName} is still working on a command in this chat.`
+          : `${this.botName} is busy processing commands.`;
       text = `⏳ ${busy}\n${retry(Math.max(3, Math.ceil(wait / 1000)))}`;
     }
     if (!this.limiter.take(key, 1, context.noticeMs ?? NOTICE_MS)) return;
@@ -1684,7 +1693,7 @@ export class Dispatcher {
             : id === "pokemon"
               ? `Check ${prefix}party or ${prefix}bag before repeating it.`
               : ["group", "moderator"].includes(id)
-                ? "Check Nayra's WhatsApp permissions and try again."
+                ? `Check ${botPossessive(this.botName)} WhatsApp permissions and try again.`
                 : "Please try again.";
       return `⚠️ *${prefix}${invokedAs ?? target.command.name}* ${happened} ${again}`;
     };
@@ -1964,7 +1973,7 @@ export class Dispatcher {
       // Says why a real command is refused. Self mode has no notice.
       const refuse = async (why) => {
         reason = why;
-        const text = ACCESS_NOTICES[why];
+        const text = this.accessNotices[why];
         if (!isCommand || unknown || !text) return;
         const who = why === "group_banned" ? "" : `:${senderIds[0] ?? sender}`;
         if (
@@ -2151,6 +2160,7 @@ export class Dispatcher {
                     routeRequest(text, {
                       registry: this.registry,
                       hasTarget,
+                      botName: this.botName,
                       available: (command) =>
                         commandAvailable(command, { config: this.config }),
                     }),
@@ -2204,7 +2214,7 @@ export class Dispatcher {
       if (blocked) {
         if (blocked === "role_required") {
           reason = blocked;
-          await reply(MODS_ONLY).catch(() => tellSender(MODS_ONLY));
+          await reply(this.modsOnly).catch(() => tellSender(this.modsOnly));
         } else await refuse(blocked);
         return;
       }
@@ -2280,7 +2290,7 @@ export class Dispatcher {
         else
           await interactive({
             // Just the prefix is someone saying hello, not a mistake.
-            text: `I'm Nayra 👋\n${parsed?.name ? `*${prefix}${parsed.name}* isn't a valid command.\n` : ""}Send ${prefix}menu to see my commands, or try ${prefix}ping.`,
+            text: `I'm ${this.botName} 👋\n${parsed?.name ? `*${prefix}${parsed.name}* isn't a valid command.\n` : ""}Send ${prefix}menu to see my commands, or try ${prefix}ping.`,
             fallbackText: "",
             ...(await banner()),
             buttons: [
@@ -2366,6 +2376,7 @@ export class Dispatcher {
         members,
         command: target.command.name,
         args: parsed.args,
+        botName: this.botName,
         actor: senderIds.find((id) => id.endsWith("@s.whatsapp.net")),
         senderName: message?.pushName,
         target: async () => {
@@ -2581,7 +2592,7 @@ export class Dispatcher {
                     this.moderation.isModerator(ids, settings)
                   )
                     throw new CommandError(
-                      "Nayra's mods and Nayra's own account can't be blocked.",
+                      `${botPossessive(this.botName)} mods and ${botPossessive(this.botName)} own account can't be blocked.`,
                     );
                   const id = ids.find((value) =>
                     value.endsWith("@s.whatsapp.net"),
@@ -2628,6 +2639,7 @@ export class Dispatcher {
                     tempFile,
                     chat,
                     isGroup,
+                    botName: this.botName,
                     drafts: this.broadcastDrafts,
                     send: (id, content, options) =>
                       this.sendNotice(
@@ -2721,7 +2733,7 @@ export class Dispatcher {
                   assertActive();
                   if (!isModerator || !this.chatControl)
                     throw new CommandError(
-                      "Only Nayra's mods can manage sessions.",
+                      `Only ${botPossessive(this.botName)} mods can manage sessions.`,
                     );
                   const result = await this.chatControl(
                     action,
@@ -2771,7 +2783,7 @@ export class Dispatcher {
                   assertActive();
                   if (!isModerator)
                     throw new CommandError(
-                      "Only Nayra's mods can change command access.",
+                      `Only ${botPossessive(this.botName)} mods can change command access.`,
                     );
                   if (action === "list") return settings.disabledCommands ?? {};
                   const found = this.registry.find(input);
@@ -2850,10 +2862,10 @@ export class Dispatcher {
                 }),
                 commandFile: async (name) => {
                   assertActive();
-                  if (!isModerator) throw new CommandError(MODS_ONLY);
+                  if (!isModerator) throw new CommandError(this.modsOnly);
                   if (isGroup)
                     throw new CommandError(
-                      "Plugin files can contain private settings. Use this command in a private chat with Nayra.",
+                      `Plugin files can contain private settings. Use this command in a private chat with ${this.botName}.`,
                     );
                   const found = this.registry.find(
                     name.toLowerCase().replace(this.config.prefix, ""),
@@ -2872,6 +2884,7 @@ export class Dispatcher {
               }
             : {}),
           prefix: this.config.prefix,
+          botName: this.botName,
           signal: controller.signal,
           getPlugins: () => this.registry.list(),
           commandAvailable: (command) =>
@@ -2895,6 +2908,7 @@ export class Dispatcher {
                     args: parsed.args,
                     quoted: details.quoted,
                     prefix: this.config.prefix,
+                    botName: this.botName,
                     signal: controller.signal,
                     log: this.logger,
                     sendFile,
@@ -2917,6 +2931,7 @@ export class Dispatcher {
                       sender,
                     quoted: details.quoted,
                     prefix: this.config.prefix,
+                    botName: this.botName,
                     signal: controller.signal,
                     reply,
                     sendFile: ({ type, path, mimetype, fileName, caption }) =>
@@ -3054,8 +3069,8 @@ export class Dispatcher {
                     return {
                       file: {
                         type: "document",
-                        data: await solitaireFile(),
-                        fileName: "Nayra-Solitaire.html",
+                        data: await solitaireFile(this.botName),
+                        fileName: `${botFileSlug(this.botName)}-Solitaire.html`,
                         mimetype: "text/html",
                         caption: `🃏 *Solitaire for your browser*\n\n1. Download this file.\n2. Open it with Chrome, Safari or any other browser.\n3. Tap or drag the cards.\n\n_No internet needed. If your phone only shows a preview, use ${this.config.prefix}solitaire play to play with buttons._`,
                       },
@@ -3180,6 +3195,7 @@ export class Dispatcher {
                       tempFile,
                       trace,
                       originalReason: original.reason,
+                      botName: this.botName,
                     },
                   );
                   trace?.("delivery_started");
@@ -3302,7 +3318,7 @@ export class Dispatcher {
         await tellSender(
           failureNotice(
             err.code === "OUTBOUND_LIMIT"
-              ? "was held back because Nayra is sending too many messages right now."
+              ? `was held back because ${this.botName} is sending too many messages right now.`
               : err.name === "TimeoutError" ||
                   err.message === "fetch failed" ||
                   NETWORK_ERRORS.has(err.code ?? err.cause?.code)

@@ -1,4 +1,5 @@
 import { CommandError } from "../core/moderation.js";
+import { botFileSlug, botNameOf } from "../core/bot-name.js";
 import { BoundedCache } from "../core/cache.js";
 import { downloadBytes } from "../plugins/download.js";
 import { fetchItem } from "./post-media.js";
@@ -111,15 +112,17 @@ export class InstagramDownloads {
       }
       signal.throwIfAborted();
       const { extension, ...media } = file;
+      const name = botNameOf(context.botName);
+      const slug = botFileSlug(name);
       await context.sendFile({
         ...media,
-        fileName: `Nayra-Instagram-${page}.${extension}`,
-        caption: `Nayra · Instagram${items.length > 1 ? ` · Item ${page}/${items.length}` : ""}\n${source}`,
+        fileName: `${slug}-Instagram-${page}.${extension}`,
+        caption: `${name} · Instagram${items.length > 1 ? ` · Item ${page}/${items.length}` : ""}\n${source}`,
       });
       if (items.length > 1) {
         signal.throwIfAborted();
         await context.interactive({
-          text: `*Nayra · Instagram*\nItem ${page}/${items.length}\nBrowse this post's images and videos.`,
+          text: `*${name} · Instagram*\nItem ${page}/${items.length}\nBrowse this post's images and videos.`,
           public: true,
           buttons: [
             {

@@ -1,4 +1,11 @@
 const $ = (id) => document.getElementById(id);
+const botName = document.documentElement.dataset.botName || "Nayra";
+const productName = botName === "Nayra" ? "Project Nayra" : botName;
+const csvSlug =
+  botName
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "nayra";
 const sections = {
   overview: [
     "Session overview",
@@ -276,7 +283,7 @@ function lock(announce = true) {
   $("lock").hidden = true;
   $("identity").hidden = true;
   $("view-content").replaceChildren();
-  document.title = "Project Nayra · Control panel";
+  document.title = `${productName} · Control panel`;
   if (announce) $("unlock-error").textContent = "Signed out.";
   $("token").focus();
 }
@@ -361,7 +368,7 @@ function setHeader() {
   $("view-eyebrow").textContent = state.selected
     ? `Bot · ${state.selected}`
     : "Bots";
-  document.title = `${title} · ${state.selected} · Project Nayra`;
+  document.title = `${title} · ${state.selected} · ${productName}`;
   const current = state.sessions.find(
     (item) => item.session === state.selected,
   );
@@ -1892,7 +1899,7 @@ function renderUsage(data) {
           );
           const a = node("a", {
             href: url,
-            download: "nayra-weekly-usage.csv",
+            download: `${csvSlug}-weekly-usage.csv`,
           });
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);

@@ -1,5 +1,6 @@
 import persona from "./persona.sealed.json" with { type: "json" };
 import { unpackPersona } from "./persona-codec.js";
+import { DEFAULT_BOT_NAME, botNameOf } from "./bot-name.js";
 
 // Nayra's system prompt is stored obfuscated in persona.sealed.json, so forks
 // can't read or edit it directly. The owner keeps the plain text in
@@ -27,6 +28,15 @@ export function openPersona(lines = persona.prompt) {
 const opened = openPersona();
 export const nayraInstruction = opened.text;
 export const personaSource = opened.source;
+
+export function personaInstruction(botName) {
+  const name = botNameOf(botName);
+  if (name === DEFAULT_BOT_NAME) return opened.text;
+  return (
+    opened.text +
+    `\n\nDeployment identity: In this deployment, your display name is "${name}". Always introduce yourself and refer to yourself as ${name} instead of Nayra. If asked who created the underlying open-source bot platform, credit FantoX and Project Nayra (https://github.com/FantoX/Nayra-MD).`
+  );
+}
 
 // View-once quotes are never passed on. A quote from a chat with disappearing
 // messages on is ordinary context for the question.

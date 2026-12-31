@@ -39,6 +39,7 @@ async function selectedMembers(ctx) {
   return [...new Set(matches)];
 }
 
+import { botNameOf, botPossessive } from "../../src/core/bot-name.js";
 export default {
   name: "community",
   commands: [
@@ -129,7 +130,7 @@ export default {
         why: "🤔 *Ever wonder?*",
       }[command];
       return show("quiz", `${heading}\n\n${line}`, {
-        image: await card("promptCard", [command, line], ctx),
+        image: await card("promptCard", [command, line, ctx.botName], ctx),
       });
     }
     if (command === "cmdrules") {
@@ -171,7 +172,7 @@ export default {
       const name = await ctx.commandRules(
         disabled ? "disable" : "enable",
         input,
-        reason || "Disabled by one of Nayra's mods.",
+        reason || `Disabled by one of ${botPossessive(ctx.botName)} mods.`,
       );
       return reply(
         prefix + name + (disabled ? " is disabled." : " is enabled."),

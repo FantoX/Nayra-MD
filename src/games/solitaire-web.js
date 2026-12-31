@@ -5,6 +5,7 @@
   timingSafeEqual,
 } from "node:crypto";
 import { CommandError } from "../core/moderation.js";
+import { botNameOf, botPossessive } from "../core/bot-name.js";
 
 const hash = (s) => createHash("sha256").update(s).digest("hex");
 const secret = () => randomBytes(32).toString("base64url");
@@ -64,7 +65,7 @@ export class SolitaireWebAccess {
         503,
         this.player
           ? "Ask the bot owner to configure PLAYER_PORTAL_URL for browser sign-in."
-          : "Set SOLITAIRE_PUBLIC_URL to Nayra's public HTTPS origin for browser play. `solitaire file` and `solitaire play` work without it.",
+          : `Set SOLITAIRE_PUBLIC_URL to ${botPossessive(this.config)} public HTTPS origin for browser play. \`solitaire file\` and \`solitaire play\` work without it.`,
       );
     origin = playOrigin(
       origin,
@@ -101,7 +102,7 @@ export class SolitaireWebAccess {
         ],
       };
     return {
-      text: `*Nayra · Touch Solitaire*\nOpen your personal play link within 5 minutes. The page shows a short command to confirm in this WhatsApp chat before your board is unlocked.\n\nTap a card, then its destination, or drag it. Chat commands and touch play share the same saved board and rankings. Do not share your confirmation code.`,
+      text: `*${botNameOf(this.config)} · Touch Solitaire*\nOpen your personal play link within 5 minutes. The page shows a short command to confirm in this WhatsApp chat before your board is unlocked.\n\nTap a card, then its destination, or drag it. Chat commands and touch play share the same saved board and rankings. Do not share your confirmation code.`,
       buttons: [
         {
           text: "Play Solitaire",

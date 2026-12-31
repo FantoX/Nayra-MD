@@ -1,5 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { CommandError } from "../core/moderation.js";
+import { botNameOf } from "../core/bot-name.js";
 import { downloadBytes, publicUrl } from "../plugins/download.js";
 import { logText } from "../logger.js";
 import { fetchItem } from "./post-media.js";
@@ -112,7 +113,7 @@ export async function socialDownload(
       ? {}
       : {
           caption: [
-            `⬇️ *Nayra · ${platform.name}*${total > 1 ? ` · ${index}/${total}` : ""}`,
+            `⬇️ *${botNameOf(context.botName)} · ${platform.name}*${total > 1 ? ` · ${index}/${total}` : ""}`,
             title,
           ]
             .filter(Boolean)

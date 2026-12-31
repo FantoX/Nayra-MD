@@ -1,6 +1,7 @@
 import { randomBytes, createHash } from "node:crypto";
 import { GameStore } from "../storage/game-store.js";
 import { CommandError } from "./moderation.js";
+import { botNameOf, botPossessive } from "./bot-name.js";
 import { pickRow } from "./pick.js";
 import { afterWords, oneLine } from "./typed-text.js";
 
@@ -120,6 +121,7 @@ const eventHint = (prefix, action) =>
 
 export class CommunityWorkflows {
   constructor(store, config, now = Date.now, alert = () => {}) {
+    this.botName = botNameOf(config);
     this.db = new GameStore(store, config, "community-workflows");
     this.now = now;
     this.alert = alert;
@@ -586,7 +588,7 @@ export class CommunityWorkflows {
     const typed = c.rawText ?? c.args.join(" ");
     if (c.command === "remind") {
       if (c.isGroup)
-        fail("Set personal reminders in a private chat with Nayra.");
+        fail(`Set personal reminders in a private chat with ${this.botName}.`);
       if (action === "list" || action === "show")
         return this.jobView(c, action, args);
       if (action === "cancel") {
@@ -657,7 +659,9 @@ export class CommunityWorkflows {
     }
     if (["report", "modreport"].includes(c.command)) {
       await this.report(c.chat, c.actor, c.quoted, c.args.join(" "));
-      return { text: "📬 Thanks. Nayra's mods have your report." };
+      return {
+        text: `📬 Thanks. ${botPossessive(this.botName)} mods have your report.`,
+      };
     }
     if (c.command === "event") {
       const result = await this.event(c, action ?? "list", args);

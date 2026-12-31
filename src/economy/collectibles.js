@@ -1,5 +1,6 @@
 import { randomBytes, randomInt } from "node:crypto";
-import { CommandError, MODS_ONLY } from "../core/moderation.js";
+import { CommandError, modsOnlyText } from "../core/moderation.js";
+import { botNameOf, botPossessive, replaceBotName } from "../core/bot-name.js";
 import { named, numbered, pickRow, plain, quoted } from "../core/pick.js";
 import {
   activeDeck,
@@ -499,7 +500,11 @@ async function inspectCard(tx, card, context, collection) {
     );
   }
   return detailsText(
-    [...heading, "🔮 *Source:* Nayra · First Edition", ...owned],
+    [
+      ...heading,
+      `🔮 *Source:* ${botNameOf(context.botName)} · First Edition`,
+      ...owned,
+    ],
     typed,
   );
 }
@@ -918,7 +923,8 @@ export async function collectibleCommand(tx, player, context, wallet) {
     context.cardButtons = items.map(([text, command]) => ({ text, command }));
   };
   if (command === "carddrop") {
-    if (!context.isGroup || !context.isModerator) fail(MODS_ONLY);
+    if (!context.isGroup || !context.isModerator)
+      fail(modsOnlyText(context.botName));
     const key = "card-drop:" + chat;
     const existing = await tx.get(key);
     if (first === "cancel") {
@@ -1033,7 +1039,7 @@ export async function collectibleCommand(tx, player, context, wallet) {
       tx.set(`card-art:${entry.id}`, {
         jpeg: context.cardUpload.toString("base64"),
       });
-      return `🖼️ Submitted *${name}* for review by Nayra's mods.\nCheck on it with ${prefix}uploadinfo ${entry.no}.`;
+      return `🖼️ Submitted *${name}* for review by ${botPossessive(context.botName)} mods.\nCheck on it with ${prefix}uploadinfo ${entry.no}.`;
     }
     if (command === "cstore" && first !== "info") {
       const rows = entries.filter((item) => item.status === "approved");
@@ -1064,7 +1070,7 @@ export async function collectibleCommand(tx, player, context, wallet) {
     }
     if (command === "myuploads" || (command === "approve" && !first)) {
       if (command === "approve" && !context.isModerator)
-        fail("Only Nayra's mods can review cards.");
+        fail(`Only ${botPossessive(context.botName)} mods can review cards.`);
       const rows = entries.filter((item) =>
         command === "approve"
           ? item.status === "pending"
@@ -1091,7 +1097,9 @@ export async function collectibleCommand(tx, player, context, wallet) {
     if (!entry) fail("That card submission is unavailable.");
     if (["approve", "reject"].includes(command)) {
       if (!context.isModerator || entry.status !== "pending")
-        fail("Only Nayra's mods can review pending cards.");
+        fail(
+          `Only ${botPossessive(context.botName)} mods can review pending cards.`,
+        );
       if (command === "reject") {
         entry.status = "rejected";
         tx.set(`card-art:${entry.id}`, null);
@@ -1157,13 +1165,17 @@ export async function collectibleCommand(tx, player, context, wallet) {
     ].includes(command)
   ) {
     if (command === "blackmarket" && !context.isModerator)
-      fail("The rare card shop is only for Nayra's mods.");
+      fail(
+        `The rare card shop is only for ${botPossessive(context.botName)} mods.`,
+      );
     const rare = command === "blackmarket";
     const weekly = command === "eventshop" || command === "eventbuy";
     const event = weekly ? await tx.get("event-shop") : undefined;
     if (command === "eventshop" && ["set", "on", "off"].includes(first)) {
       if (!context.isModerator)
-        fail("Only Nayra's mods can set up the Event Shop.");
+        fail(
+          `Only ${botPossessive(context.botName)} mods can set up the Event Shop.`,
+        );
       const label = args.slice(1).join(" ");
       if (first === "set" && !/^[\p{L}\p{N}][\p{L}\p{N} -]{2,39}$/u.test(label))
         fail("Use eventshop set <event name of 3–40 characters>.");
@@ -1424,7 +1436,9 @@ export async function collectibleCommand(tx, player, context, wallet) {
   }
   if (["getcard", "removecard"].includes(command)) {
     if (!context.isModerator)
-      fail("Only Nayra's mods can grant or remove collectible cards.");
+      fail(
+        `Only ${botPossessive(context.botName)} mods can grant or remove collectible cards.`,
+      );
     const target = await wallet.target();
     const other = await wallet.account(target);
     const destination = inventory(other);
@@ -1856,7 +1870,7 @@ export async function collectibleCommand(tx, player, context, wallet) {
     return detailsText([
       `✨ *Name:* ${name}`,
       `🎖️ *Rarity:* ${rarityOf(tier)}`,
-      "🔮 *Source:* Nayra · First Edition",
+      `🔮 *Source:* ${botNameOf(context.botName)} · First Edition`,
     ]);
   }
   if (["spawncard", "spawnpack", "claim", "claimpack"].includes(command)) {

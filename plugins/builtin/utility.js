@@ -464,6 +464,7 @@ export default {
     rawText = text,
     quoted,
     prefix,
+    botName,
     isGroup,
     reply,
     show = (scene, words, options) => reply(words, options),
@@ -679,7 +680,10 @@ _Looking for the dating story? It's now ${prefix}dating._`,
         const choice = options[randomInt(options.length)];
         if (choice.length > 200) return sendText(`I pick: *${choice}*`);
         return show("quiz", `🎯 I pick: *${choice}*`, {
-          image: await card("promptCard", ["pick", choice], { signal, log }),
+          image: await card("promptCard", ["pick", choice, botName], {
+            signal,
+            log,
+          }),
         });
       }
       case "flip":
@@ -713,7 +717,7 @@ _Looking for the dating story? It's now ${prefix}dating._`,
       case "password": {
         if (isGroup)
           return reply(
-            `Passwords are only generated in private chats, so other members can't see them. Message Nayra directly with ${prefix}password.`,
+            `Passwords are only generated in private chats, so other members can't see them. Message ${botName || "Nayra"} directly with ${prefix}password.`,
           );
         const length = args[0] ? Number(args[0]) : 16;
         if (!Number.isInteger(length) || length < 8 || length > 128)

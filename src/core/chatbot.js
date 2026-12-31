@@ -1,5 +1,6 @@
 import { openAsBlob } from "node:fs";
-import { nayraInstruction } from "./ai-persona.js";
+import { personaInstruction } from "./ai-persona.js";
+import { DEFAULT_BOT_NAME, botNameOf, botPossessive } from "./bot-name.js";
 import { httpJson } from "./http.js";
 import { plainMath } from "./plain-math.js";
 import {
@@ -75,8 +76,8 @@ export const RUN_COMMAND_TOOL = Object.freeze({
   },
 });
 const AGENT_STEPS = 5;
-const commandHint = ({ prefix }) =>
-  `You are inside the Nayra WhatsApp bot and can use its commands (prefix "${prefix}"). When the user asks Nayra to do something a command can do (for example "play heat waves", "remind me…", "show my wallet", "weather in Delhi", "lyrics of perfect"), do it with the command instead of answering yourself: never answer such a request with your own text, lyrics, weather or links. Call find_commands to find it, then always call run_command with the full arguments, even when the command changes something: Nayra itself shows the user a confirmation button for those. Never tell the user to tap a button or "Run it" yourself. When they only ask how to do something or which command to use, call find_commands and suggest the command with a short usage example, such as \`${prefix}sticker\`. Never invent command names; use only names from find_commands. If a command needs a replied-to image, video or a mention the message doesn't have, tell the user how to provide it instead of running it. For ordinary conversation, just answer.`;
+const commandHint = ({ prefix }, botName = DEFAULT_BOT_NAME) =>
+  `You are inside the ${botName} WhatsApp bot and can use its commands (prefix "${prefix}"). When the user asks ${botName} to do something a command can do (for example "play heat waves", "remind me…", "show my wallet", "weather in Delhi", "lyrics of perfect"), do it with the command instead of answering yourself: never answer such a request with your own text, lyrics, weather or links. Call find_commands to find it, then always call run_command with the full arguments, even when the command changes something: ${botName} itself shows the user a confirmation button for those. Never tell the user to tap a button or "Run it" yourself. When they only ask how to do something or which command to use, call find_commands and suggest the command with a short usage example, such as \`${prefix}sticker\`. Never invent command names; use only names from find_commands. If a command needs a replied-to image, video or a mention the message doesn't have, tell the user how to provide it instead of running it. For ordinary conversation, just answer.`;
 
 // WhatsApp formatting: models often write Markdown (**bold**, ### headings),
 // which WhatsApp shows literally.
@@ -157,17 +158,38 @@ export async function chatbotReply(
   // { prefix, find(query), run(command, args) } lets the model use commands.
   agent,
 ) {
+  const botName = botNameOf(config);
   const system =
-    nayraInstruction +
+    personaInstruction(botName) +
     "\n" +
     (Object.hasOwn(chatbotStyles, style)
       ? chatbotStyles[style]
       : chatbotStyles.classic);
   const messages = [...history, { role: "user", content: prompt }];
   if (config.groqKey) {
+    const findTool =
+      botName === DEFAULT_BOT_NAME
+        ? FIND_COMMANDS_TOOL
+        : {
+            ...FIND_COMMANDS_TOOL,
+            function: {
+              ...FIND_COMMANDS_TOOL.function,
+              description: `Search ${botPossessive(botName)} installed WhatsApp commands by what the user wants to do. Returns command names, aliases, descriptions, who can use them, and whether they run immediately or need the user to tap Run it.`,
+            },
+          };
+    const runTool =
+      botName === DEFAULT_BOT_NAME
+        ? RUN_COMMAND_TOOL
+        : {
+            ...RUN_COMMAND_TOOL,
+            function: {
+              ...RUN_COMMAND_TOOL.function,
+              description: `Run one ${botName} command for the user, exactly as if they typed it. Use only command names returned by find_commands. Commands that only show information run now and their output is the answer; commands that change something are sent to the user to confirm with a tap.`,
+            },
+          };
     const tools = [
       ...(web ? [WEB_SEARCH_TOOL] : []),
-      ...(agent ? [FIND_COMMANDS_TOOL, RUN_COMMAND_TOOL] : []),
+      ...(agent ? [findTool, runTool] : []),
     ];
     if (!tools.length)
       return groqReply(
@@ -179,7 +201,11 @@ export async function chatbotReply(
     const conversation = [
       {
         role: "system",
-        content: [system, web && WEB_SEARCH_HINT, agent && commandHint(agent)]
+        content: [
+          system,
+          web && WEB_SEARCH_HINT,
+          agent && commandHint(agent, botName),
+        ]
           .filter(Boolean)
           .join("\n"),
       },

@@ -1,6 +1,7 @@
 import { createHash, randomInt, randomUUID } from "node:crypto";
 import { GameStore, receiptText } from "../storage/game-store.js";
 import { CommandError } from "../core/moderation.js";
+import { botNameOf, botPossessive } from "../core/bot-name.js";
 import { guildCommand } from "./guilds.js";
 import { puzzleCommand } from "./puzzles.js";
 import {
@@ -1482,10 +1483,11 @@ export class EconomyGame {
           ),
         );
         p.reportAt = now;
-        return "📬 Thanks. Your report was saved for Nayra's mods.";
+        return `📬 Thanks. Your report was saved for ${botPossessive(this.config)} mods.`;
       }
       case "reports": {
-        if (!c.isModerator) fail("Only Nayra's mods can view reports.");
+        if (!c.isModerator)
+          fail(`Only ${botPossessive(this.config)} mods can view reports.`);
         const queue = (await tx.get("player-reports")) ?? [];
         return panel(
           "📬 *RECENT REPORTS*",
@@ -1561,7 +1563,8 @@ export class EconomyGame {
           reward: (amount) => this.reward(p, amount),
         });
       case "modncr": {
-        if (!c.isModerator) fail("Only Nayra's mods can adjust balances.");
+        if (!c.isModerator)
+          fail(`Only ${botPossessive(this.config)} mods can adjust balances.`);
         const n = /^[1-9]\d{0,9}$/.test(a?.replaceAll(",", "") ?? "")
           ? Number(a.replaceAll(",", ""))
           : 0;
@@ -1578,7 +1581,8 @@ export class EconomyGame {
         return `💰 Added ${money(n)} to your wallet. Wallet: ${money(p.wallet)}.`;
       }
       case "modsc": {
-        if (!c.isModerator) fail("Only Nayra's mods can adjust balances.");
+        if (!c.isModerator)
+          fail(`Only ${botPossessive(this.config)} mods can adjust balances.`);
         const adjustment = /^[+-]?[1-9]\d{0,5}$/.test(a ?? "") ? Number(a) : 0;
         if (!adjustment || Math.abs(adjustment) > 100_000)
           fail(
@@ -1627,8 +1631,8 @@ export class EconomyGame {
             commands.map((command) => `\`${prefix}${command}\``).join(" · ");
           return panel(
             [
-              "💠 *NAYRA ECONOMY*",
-              "_Nayra Credits (NCR) are game currency, separate from Pokémon NC._",
+              `💠 *${botNameOf(this.config).toUpperCase()} ECONOMY*`,
+              `_${botNameOf(this.config)} Credits (NCR) are game currency, separate from Pokémon NC._`,
             ],
             [
               "💰 *Earn*",
@@ -2956,7 +2960,7 @@ export class EconomyGame {
       c.lotteryRound = round;
       return c.args.includes("full")
         ? proofDetails(round)
-        : proofText(round, prefix);
+        : proofText(round, prefix, botNameOf(this.config));
     } else if (action === "tickets") {
       if (!round)
         return `No lottery has run here yet. Start one with ${prefix}lottery start.`;

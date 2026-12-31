@@ -14,6 +14,7 @@ import { localBuild, checkRelease } from "./core/release.js";
 
 const envFile = resolve(".env");
 const inheritedPrefix = process.env.PREFIX;
+const inheritedBotName = process.env.BOT_NAME;
 loadEnvironment(envFile);
 const releaseToken = process.env.NAYRA_RELEASE_TOKEN?.trim();
 delete process.env.NAYRA_RELEASE_TOKEN;
@@ -124,6 +125,7 @@ try {
   const settings = new RuntimeSettings(store, config, env, {
     envFile,
     inheritedPrefix,
+    inheritedBotName,
   });
   await settings.load();
   const access = new Access(store, config);

@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { GameStore, receiptText } from "../storage/game-store.js";
 import { memberTags, tag } from "../core/jid.js";
 import { CommandError } from "../core/moderation.js";
+import { botNameOf } from "../core/bot-name.js";
 import {
   rankedRows,
   rankingKey,
@@ -477,7 +478,10 @@ export class Solitaire {
     const s = await this.readBook(tx, `s:${hash(c.actor)}`, c.actor);
     return {
       text: panel(
-        ["📊 *YOUR SOLITAIRE STATS*", "_From every chat with Nayra_"],
+        [
+          "📊 *YOUR SOLITAIRE STATS*",
+          `_From every chat with ${botNameOf(this.config)}_`,
+        ],
         ...[1, 3].map((mode) => {
           const m = s.modes[mode];
           return [

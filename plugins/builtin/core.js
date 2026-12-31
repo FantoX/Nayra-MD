@@ -1,4 +1,8 @@
-import { MODS_ONLY } from "../../src/core/moderation.js";
+import {
+  botNameOf,
+  botPossessive,
+  replaceBotName,
+} from "../../src/core/bot-name.js";
 import { modsOnly } from "../../src/plugins/manifest.js";
 import { commandAvailable } from "../../src/plugins/requirements.js";
 import { createHash } from "node:crypto";
@@ -72,7 +76,7 @@ async function loadBanner(menuMedia, log) {
   }
 }
 
-function renderMenu(plugins, { prefix, senderName, limit }) {
+function renderMenu(plugins, { prefix, senderName, limit, botName = "Nayra" }) {
   const total = plugins.reduce((sum, p) => sum + p.commands.length, 0);
   const blocks = plugins.map(({ id, commands }) => {
     const names = commands.map((item) => item.name);
@@ -88,9 +92,10 @@ function renderMenu(plugins, { prefix, senderName, limit }) {
     return `╭─❖ ${icon} *${smallCaps(label)}* ❖\n${rows.join("\n")}\n╰──────────────────`;
   });
   const name = senderName.replace(/[*_~`]/g, "").trim() || "there";
+  const bot = botNameOf(botName);
   const intro = [
     `${smallCaps("Hello")} *${name}* 👋`,
-    `${smallCaps("I am")} *${smallCaps("Nayra")}*, ${smallCaps("a WhatsApp bot")}`,
+    `${smallCaps("I am")} *${smallCaps(bot)}*, ${smallCaps("a WhatsApp bot")}`,
     "",
     `🎀 *${smallCaps("Prefix")}* : \`${prefix}\``,
     `📦 *${smallCaps("Commands")}* : *${total}* ${smallCaps("available")}`,
@@ -104,7 +109,7 @@ function renderMenu(plugins, { prefix, senderName, limit }) {
     `💡 \`${prefix}menu <command>\` ${smallCaps("for details")}`,
     `📂 \`${prefix}menu <category>\` ${smallCaps("for one topic")}, ${smallCaps("like")} \`${prefix}menu pokemon\``,
     "",
-    `${smallCaps("Powered by")} © *${smallCaps("Nayra")}*`,
+    `${smallCaps("Powered by")} © *${smallCaps(bot)}*`,
   ].join("\n");
   if (text.length <= limit) return text;
   const summary = plugins
@@ -170,11 +175,11 @@ function findCategory(plugins, query) {
 }
 
 // Every command in one category, split into pages that fit one message.
-function categoryPages(commands, prefix) {
+function categoryPages(commands, prefix, botName = "Nayra") {
   const pages = [[]];
   let size = 0;
   for (const { name, description } of commands) {
-    const line = `▸ *${prefix}${name}* — ${description}`;
+    const line = `▸ *${prefix}${name}* — ${replaceBotName(description, botName)}`;
     if (size + line.length > 3000) {
       pages.push([]);
       size = 0;
@@ -207,16 +212,27 @@ function findCommand(plugins, query, prefix) {
   );
 }
 
-function describe(plugins, query, prefix, available = commandAvailable) {
+function describe(
+  plugins,
+  query,
+  prefix,
+  available = commandAvailable,
+  botName = "Nayra",
+) {
   const name = commandName(query, prefix);
   for (const plugin of plugins)
     for (const item of plugin.commands)
       if (isNamed(item, name)) {
-        const access = modsOnly(item) ? "Nayra's mods" : "Everyone";
+        const access = modsOnly(item)
+          ? `${botPossessive(botName)} mods`
+          : "Everyone";
         const names = (list) =>
           list.map((alias) => `${prefix}${alias}`).join(", ");
         return panel(
-          [`📖 *${prefix}${item.name}*`, item.description],
+          [
+            `📖 *${prefix}${item.name}*`,
+            replaceBotName(item.description, botName),
+          ],
           [
             item.usage &&
               row("⌨️", "Usage", `\`${prefix}${item.name} ${item.usage}\``),
@@ -348,6 +364,7 @@ export default {
     pluginRelease,
     uninstallPlugin,
     prefix,
+    botName,
     isModerator,
     isGroup,
     senderName,
@@ -364,7 +381,9 @@ export default {
     botStatus,
     commandAvailable: availableHere,
   }) {
-    // Everything about the bot itself comes with Nayra's own clip.
+    const bot = botNameOf(botName);
+    const botPoss = botPossessive(bot);
+    // Everything about the bot itself comes with the bot's own clip.
     const pictured = async (text, options) =>
       interactive
         ? interactive({
@@ -396,7 +415,7 @@ export default {
       case "revive":
         return reviveQuoted();
       case "ping":
-        return pictured("🏓 *Pong!* Nayra is here.", {
+        return pictured(`🏓 *Pong!* ${bot} is here.`, {
           buttons: [
             { text: "Help menu", command: "menu" },
             { text: "Bot status", command: "alive" },
@@ -405,7 +424,7 @@ export default {
       case "restart":
         if (!restartSession)
           return reply("Restart this account from the control panel.");
-        await reply("Restarting this Nayra account.");
+        await reply(`Restarting this ${bot} account.`);
         return restartSession();
       case "alive":
       case "status": {
@@ -451,7 +470,7 @@ export default {
             panel(
               [
                 "🖥️ *SYSTEM STATUS*",
-                `_Session ${facts.session ?? "main"} · Nayra ${build}_`,
+                `_Session ${facts.session ?? "main"} · ${bot} ${build}_`,
               ],
               [
                 "🤖 *Bot process*",
@@ -481,7 +500,7 @@ export default {
                 row("⏱️", "Host uptime", duration(os.uptime() * 1000)),
               ],
               [
-                "🎀 *Nayra*",
+                `🎀 *${bot}*`,
                 row("🗄️", "Database", facts.database ?? "unknown"),
                 row("🌐", "Access", access),
                 row(
@@ -509,7 +528,10 @@ export default {
           );
         const modView = isModerator && !(isGroup && menuButton);
         const aliveText = panel(
-          [`⚡ *${smallCaps("Nayra is alive")}*`, `_Project Nayra ${build}_`],
+          [
+            `⚡ *${smallCaps(`${bot} is alive`)}*`,
+            `_${bot === "Nayra" ? "Project Nayra" : bot} ${build}_`,
+          ],
           [
             row(
               "🟢",
@@ -538,7 +560,7 @@ export default {
             traffic && row("📊", "Since start", traffic),
             row("🚦", "Limits", limits),
           ],
-          `${smallCaps("Powered by")} © *${smallCaps("Nayra")}*`,
+          `${smallCaps("Powered by")} © *${smallCaps(bot)}*`,
         );
         return pictured(aliveText, {
           buttons: [
@@ -557,12 +579,14 @@ export default {
           parsed = new URL(url);
         } catch {}
         if (parsed?.protocol !== "https:" || parsed.username || parsed.password)
-          return reply("Ask one of Nayra's mods for the support group invite.");
+          return reply(
+            `Ask one of ${botPoss} mods for the support group invite.`,
+          );
         return pictured(
-          panel("🎀 *NAYRA SUPPORT*", [
+          panel(`🎀 *${bot.toUpperCase()} SUPPORT*`, [
             "💬 Ask questions and get help",
             "🐞 Report a problem",
-            "👋 Meet other people who use Nayra",
+            `👋 Meet other people who use ${bot}`,
             "",
             `🔗 ${parsed.href}`,
           ]),
@@ -570,7 +594,7 @@ export default {
         );
       }
       case "script":
-        return pictured(await repositoryText({ signal }), {
+        return pictured(await repositoryText({ signal, botName: bot }), {
           buttons: [
             { text: "Open on GitHub", url: REPO_URL },
             { text: "Report a problem", url: `${REPO_URL}/issues` },
@@ -671,7 +695,8 @@ export default {
       }
       case "install":
       case "uninstall": {
-        if (!isModerator) return reply(MODS_ONLY);
+        if (!isModerator)
+          return reply(`Only ${botPoss} mods can use this command.`);
         if (!args[0] || args.length > (command === "install" ? 2 : 1))
           return reply(
             command === "install"
@@ -723,7 +748,7 @@ export default {
           }));
           const buttons = pageButtons("menu categories", page, pages);
           if (!buttons.length) buttons.push(...navigation);
-          const text = `📂 *NAYRA · CATEGORIES*\n_Page ${page}/${pages}_\n\n${plugins
+          const text = `📂 *${bot.toUpperCase()} · CATEGORIES*\n_Page ${page}/${pages}_\n\n${plugins
             .slice((page - 1) * 8, page * 8)
             .map(
               (p) =>
@@ -795,10 +820,10 @@ export default {
               return reply(
                 category.plugin.commands.some((item) => item.groupOnly) &&
                   !isGroup
-                  ? `👥 ${titleOf(id)} commands work in groups. Send ${prefix}menu ${args[0]} in a group where Nayra is a member.`
+                  ? `👥 ${titleOf(id)} commands work in groups. Send ${prefix}menu ${args[0]} in a group where ${bot} is a member.`
                   : `${titleOf(id)} commands aren't set up on this bot.`,
               );
-            const pages = categoryPages(commands, prefix);
+            const pages = categoryPages(commands, prefix, bot);
             const page = requestedPage(wantedPage, pages.length, menuButton);
             if (!Number.isSafeInteger(page) || page < 1 || page > pages.length)
               return reply(
@@ -833,12 +858,14 @@ export default {
             forced || inside || args[0],
             prefix,
             available,
+            bot,
           );
           return pictured(text, { buttons: navigation });
         }
         const caption = renderMenu(plugins, {
           prefix,
           senderName,
+          botName: bot,
           limit: interactive ? 16_000 : 3800,
         });
         const thumbnail = await loadBanner(menuMedia, log);

@@ -199,7 +199,7 @@ export function settingsText({ fields, protected: hostOnly }, session) {
         .map((row) => row.key)
         .join(", ") || "none"
     }`,
-    "Keys and secrets are only read from .env. Edit the file, then restart Nayra.",
+    "Keys and secrets are only read from .env. Edit the file, then restart the bot.",
   ].join("\n");
 }
 

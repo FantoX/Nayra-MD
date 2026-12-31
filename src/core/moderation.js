@@ -1,4 +1,5 @@
 import { sealedStore } from "../storage/crypto.js";
+import { botNameOf, botPossessive } from "./bot-name.js";
 import { overlaps } from "./jid.js";
 import { chatbotStyles, canAutoReply } from "./chatbot.js";
 
@@ -6,6 +7,8 @@ export class CommandError extends Error {
   name = "CommandError";
 }
 export const MODS_ONLY = "Only Nayra's mods can use this command.";
+export const modsOnlyText = (botName) =>
+  `Only ${botPossessive(botName)} mods can use this command.`;
 // Commands that used to have a dash in their name. One that was disabled under
 // its old name stays disabled.
 const UNDASHED = [
@@ -50,6 +53,7 @@ export class Moderation {
       `${config.sessionId}:plugin:moderator`,
     );
     this.owners = [...config.owners];
+    this.botName = botNameOf(config);
     this.pmChatbotAllowed = config.pmChatbotAllowed && canAutoReply(config);
     this.pending = Promise.resolve();
     // Moderator IDs from the latest settings read or change, for synchronous
@@ -87,7 +91,7 @@ export class Moderation {
   api({ isModerator, canChangeMods = isModerator, botIds, signal }) {
     const guard = (allowed = isModerator) => {
       signal.throwIfAborted();
-      if (!allowed) throw new CommandError(MODS_ONLY);
+      if (!allowed) throw new CommandError(modsOnlyText(this.botName));
     };
     return Object.freeze({
       list: async () => {
@@ -119,10 +123,12 @@ export class Moderation {
         return this.change((settings) => {
           signal.throwIfAborted();
           if (overlaps(ids, botIds))
-            throw new CommandError("That's Nayra's own account.");
+            throw new CommandError(
+              `That's ${botPossessive(this.botName)} own account.`,
+            );
           if (kind === "bannedUsers" && this.isModerator(ids, settings))
             throw new CommandError(
-              "Nayra's mods are protected from bans. Remove them with delmod first.",
+              `${botPossessive(this.botName)} mods are protected from bans. Remove them with delmod first.`,
             );
           if (kind === "moderators" && overlaps(ids, this.owners)) {
             if (enabled) return false;

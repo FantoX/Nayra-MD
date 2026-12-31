@@ -10,7 +10,8 @@ import {
   userIds,
   userJid,
 } from "./identity.js";
-import { CommandError, MODS_ONLY } from "./moderation.js";
+import { CommandError, modsOnlyText } from "./moderation.js";
+import { botNameOf, botPossessive } from "./bot-name.js";
 import { sealedStore } from "../storage/crypto.js";
 import { automaticReply, canAutoReply, whatsappText } from "./chatbot.js";
 import { aiPrompt, quotedAIText } from "./ai-persona.js";
@@ -47,6 +48,7 @@ export class Groups {
     this.db = sealedStore(store, config, `${config.sessionId}:plugin:group`);
     this.owners = [...config.owners];
     this.config = config;
+    this.botName = botNameOf(config);
     this.answer = automaticReply;
     this.downloadImage = downloadContentFromMessage;
     this.settingsCache = new BoundedCache(128, 30_000, now);
@@ -71,7 +73,7 @@ export class Groups {
       throw new CommandError("Invalid group setting.");
     if (name === "chatbotgc" && enabled && !canAutoReply(this.config))
       throw new CommandError(
-        "The chatbot isn't set up on this bot yet. Ask one of Nayra's mods to set it up.",
+        `The chatbot isn't set up on this bot yet. Ask one of ${botPossessive(this.botName)} mods to set it up.`,
       );
     const settings = { ...(await this.settings(chat)), [name]: enabled };
     await this.db.set(`settings:${chat}`, settings);
@@ -113,10 +115,10 @@ export class Groups {
       const admin = isAdmin(memberFor(data, senderIds));
       if (!admin && !isModerator)
         throw new CommandError(
-          "Only group admins and Nayra's mods can use this command.",
+          `Only group admins and ${botPossessive(this.botName)} mods can use this command.`,
         );
       if ((bot || !admin) && !isAdmin(memberFor(data, botIds)))
-        throw new CommandError("Make Nayra a group admin first.");
+        throw new CommandError(`Make ${this.botName} a group admin first.`);
       return data;
     };
     const mutate = async (work) => {
@@ -198,7 +200,7 @@ export class Groups {
           !overlaps(senderIds, userIds(data.owner, data.ownerPn))
         )
           throw new CommandError(
-            "Only the group's creator and Nayra's mods can review a group cleanup.",
+            `Only the group's creator and ${botPossessive(this.botName)} mods can review a group cleanup.`,
           );
         const protectedIds = [
           ...botIds,
@@ -269,7 +271,7 @@ export class Groups {
             member.admin === "superadmin")
         )
           throw new CommandError(
-            "You, Nayra, Nayra's mods and the group's creator are protected from this.",
+            `You, ${this.botName}, ${botPossessive(this.botName)} mods and the group's creator are protected from this.`,
           );
         if (action === "remove" && isAdmin(member))
           throw new CommandError("Demote that admin before removing them.");
@@ -475,7 +477,7 @@ export class Groups {
         const own = overlaps(ids, botIds);
         if (!own && !isAdmin(memberFor(data, botIds)))
           throw new CommandError(
-            "Make Nayra a group admin to delete other members' messages.",
+            `Make ${this.botName} a group admin to delete other members' messages.`,
           );
         await this.erase(
           chat,
@@ -523,7 +525,7 @@ export class Groups {
         return picture;
       },
       leave: async () => {
-        if (!isModerator) throw new CommandError(MODS_ONLY);
+        if (!isModerator) throw new CommandError(modsOnlyText(this.botName));
         await mutate(() => socket.groupLeave(chat));
       },
       isBotAdmin: async () => isAdmin(memberFor(await info(), botIds)),
@@ -784,7 +786,7 @@ export class Groups {
           ? "I couldn't finish the web search. Try again in a moment."
           : isGroup
             ? "The group chatbot is unavailable right now. Try again later."
-            : "Nayra’s chatbot is unavailable right now. Try again later.",
+            : `${botPossessive(this.botName)} chatbot is unavailable right now. Try again later.`,
       );
     }
   }

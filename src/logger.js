@@ -1,5 +1,10 @@
 import pino from "pino";
 import { stripVTControlCharacters, styleText } from "node:util";
+import {
+  DEFAULT_BOT_NAME,
+  botNameOf,
+  replaceBotName,
+} from "./core/bot-name.js";
 
 export const logText = (value, max = 80) =>
   typeof value === "string"
@@ -118,17 +123,24 @@ const banner = [
   " |_| \\_/_/   \\_\\_| |_| \\_\\/_/   \\_\\",
 ].join("\n");
 
-function releaseLog(row, paint) {
+function releaseLog(row, paint, botName = DEFAULT_BOT_NAME) {
   const local =
     row.version ??
     (row.commit ? `git ${row.commit.slice(0, 12)}` : "development build");
-  const line = (tone, text) => paint(tone, `[ NAYRA ] ${text}`) + "\n";
+  const name = botNameOf(botName);
+  const tag = name.toUpperCase();
+  const line = (tone, text) => paint(tone, `[ ${tag} ] ${text}`) + "\n";
   switch (row.event) {
-    case "release_start":
+    case "release_start": {
+      const header =
+        name === DEFAULT_BOT_NAME
+          ? `\n${banner}\n\n`
+          : `\n  === ${tag} ===\n\n`;
       return (
-        `\n${banner}\n\n` +
+        header +
         line("cyan", `${local}  |  Node.js ${row.node}  |  ${row.platform}`)
       );
+    }
     case "release_current":
       return line("green", `Up to date ✓  ${row.latest}`);
     case "release_available":
@@ -148,13 +160,14 @@ function releaseLog(row, paint) {
   }
 }
 
-export function formatLog(row, { color = false } = {}) {
+export function formatLog(row, { color = false, botName } = {}) {
+  const name = botNameOf(botName ?? row.botName);
   const paint = (format, text) =>
     color
       ? styleText(format, String(text), { validateStream: false })
       : String(text);
   if (row.session === "panel" && row.event?.startsWith("release_")) {
-    const line = releaseLog(row, paint);
+    const line = releaseLog(row, paint, name);
     if (line) return line;
   }
   const date = new Date(row.time),
@@ -276,8 +289,10 @@ export function formatLog(row, { color = false } = {}) {
         : row.level < 30
           ? "DEBUG"
           : "INFO";
-  let description =
-    events[row.event] ?? logText(row.event).replaceAll("_", " ");
+  let description = replaceBotName(
+    events[row.event] ?? logText(row.event).replaceAll("_", " "),
+    name,
+  );
   if (row.event === "operator_action")
     description = `${logText(row.action).replaceAll("_", " ")} requested by ${logText(row.actor) || "operator"}`;
   if (row.event === "control_panel_ready" && row.port) {
@@ -331,7 +346,7 @@ export function terminalWriter(
     stream.write(
       config.logFormat === "json"
         ? `${JSON.stringify(row)}\n`
-        : formatLog(row, { color }),
+        : formatLog(row, { color, botName: config.botName }),
     );
 }
 

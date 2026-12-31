@@ -3,6 +3,7 @@ import { extname } from "node:path";
 import sharp from "sharp";
 import { readHeader } from "../core/media.js";
 import { CommandError } from "../core/moderation.js";
+import { botFileSlug } from "../core/bot-name.js";
 import { logText } from "../logger.js";
 import { publicUrl } from "../plugins/download.js";
 import { ffmpeg, playableVideo } from "./playable.js";
@@ -287,7 +288,7 @@ export async function fetchItem(item, platform, context) {
         ...((await stat(video)).size > MAX_VIDEO
           ? {
               type: "document",
-              fileName: `Nayra-${platform.name}.${media.extension}`,
+              fileName: `${botFileSlug(context.botName)}-${platform.name}.${media.extension}`,
             }
           : {}),
       };
